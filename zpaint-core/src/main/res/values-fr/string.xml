@@ -131,10 +131,6 @@
     <string name="perspective_invalid_selection">Place les coins pour former une zone valide.</string>
     <string name="text_tool_dialog_outline">Contour</string>
     <string name="text_tool_dialog_shadow">Ombre</string>
-    <string name="text_tool_dialog_font_inter">Sans empattement</string>
-    <string name="text_tool_dialog_font_source_serif">Avec empattements</string>
-    <string name="text_tool_dialog_font_caveat">Manuscrite</string>
-    <string name="text_tool_dialog_font_bangers" translatable="false">Anton</string>
     <string name="brush_preset_pencil">Crayon</string>
     <string name="brush_preset_brush">Pinceau</string>
     <string name="brush_preset_marker">Marqueur</string>

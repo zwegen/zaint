@@ -4,7 +4,6 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
-import android.graphics.Path
 import android.graphics.Point
 import android.graphics.PointF
 import android.os.Bundle
@@ -231,11 +230,9 @@ class SpeechBubbleTool(
         boxWidth = min(DEFAULT_BUBBLE_WIDTH, workspace.width * 0.8f)
         boxHeight = min(DEFAULT_BUBBLE_HEIGHT, workspace.height * 0.55f)
         toolPosition.set(workspace.width / 2f, workspace.height / 2f)
-        tailPoint = defaultTailFor(boxWidth, boxHeight)
+        tailPoint = SpeechBubbleGeometry.defaultTailFor(selectedType, boxWidth, boxHeight)
         workspace.invalidate()
     }
-
-    private fun defaultTailFor(width: Float, height: Float): PointF = PointF(width * 0.28f, height * 0.84f)
 
     private fun isTailHandleHit(point: PointF): Boolean {
         val local = toLocal(point)
@@ -290,9 +287,7 @@ class SpeechBubbleTool(
         height: Float,
         tail: PointF
     ) {
-        val joinedPath = SpeechBubbleGeometry.bodyPath(currentType, width, height).apply {
-            op(SpeechBubbleGeometry.tailPath(currentType, width, height, tail, outlinePaint.strokeWidth), Path.Op.UNION)
-        }
+        val joinedPath = SpeechBubbleGeometry.bubblePath(currentType, width, height, tail)
         canvas.drawPath(joinedPath, bubblePaint)
         canvas.drawPath(joinedPath, outlinePaint)
     }
@@ -301,7 +296,7 @@ class SpeechBubbleTool(
         val bodyPath = SpeechBubbleGeometry.bodyPath(SpeechBubbleType.THOUGHT, width, height)
         canvas.drawPath(bodyPath, bubblePaint)
         canvas.drawPath(bodyPath, outlinePaint)
-        val attachment = SpeechBubbleGeometry.tailAttachmentPoint(SpeechBubbleType.THOUGHT, width, height, tail)
+        val attachment = SpeechBubbleGeometry.thoughtAttachmentPoint(width, height, tail)
         val dx = tail.x - attachment.x
         val dy = tail.y - attachment.y
         val circles = floatArrayOf(THOUGHT_CIRCLE_LARGE, THOUGHT_CIRCLE_MEDIUM, THOUGHT_CIRCLE_SMALL)

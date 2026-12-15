@@ -8,4 +8,12 @@
     <string name="selection_motif_failed">Oggetto non selezionato. Toccalo di nuovo.</string>
     <string name="selection_motif_cancel">Cancella la selezione</string>
     <string name="selection_cutout_done">Scontorno completato · Originale nascosto</string>
+    <string name="motif_settings_title">Selezione soggetto</string>
+    <string name="motif_settings_sensitivity">Sensibilità</string>
+    <string name="motif_settings_hardness">Durezza del bordo</string>
+    <string name="motif_settings_border">Larghezza del bordo</string>
+    <string name="motif_settings_smoothing">Levigatura</string>
+    <string name="motif_settings_holes">Riempi fori</string>
+    <string name="motif_settings_reset">Ripristina</string>
+    <string name="magic_touch_hint">Puoi aprire queste impostazioni anche tenendo premuto il pulsante del soggetto in «Selezione» o il pulsante «Auto» nei filtri.</string>
 </resources>

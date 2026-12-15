@@ -2,8 +2,6 @@ package de.zwegen.zpaint.ui.tools
 
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
-import android.text.InputFilter
-import android.text.InputType
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -11,14 +9,11 @@ import android.widget.ImageButton
 import android.widget.SeekBar
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.AppCompatTextView
-import com.google.android.material.textfield.TextInputEditText
 import de.zwegen.zpaint.R
-import de.zwegen.zpaint.tools.helper.DefaultNumberRangeFilter
 import de.zwegen.zpaint.tools.implementation.ShadowCastDirection
 
 /** The top control always adjusts shadow blur, including for a cast shadow. */
 class ZaintShadowOptionsPanel(private val topContainer: ViewGroup, optionsContainer: ViewGroup) {
-    private val valueInput: TextInputEditText
     private val valueSeekBar: SeekBar
     private val offButton: ImageButton
     private val castDirectionButton: ImageButton
@@ -38,7 +33,6 @@ class ZaintShadowOptionsPanel(private val topContainer: ViewGroup, optionsContai
         val inflater = LayoutInflater.from(topContainer.context)
         val panel = inflater.inflate(R.layout.dialog_zpaint_shadow_tool, topContainer)
         val directionControls = inflater.inflate(R.layout.dialog_zpaint_shadow_cast_direction, optionsContainer)
-        valueInput = panel.findViewById(R.id.zpaint_shadow_blur_input)
         valueSeekBar = panel.findViewById(R.id.zpaint_shadow_blur_seek_bar)
         offButton = directionControls.findViewById(R.id.zpaint_shadow_off)
         castDirectionButton = directionControls.findViewById(R.id.zpaint_shadow_cast_direction)
@@ -46,9 +40,8 @@ class ZaintShadowOptionsPanel(private val topContainer: ViewGroup, optionsContai
         groundButton = directionControls.findViewById(R.id.zpaint_shadow_ground)
 
         blurControl = ZaintTopNumberSlider(
-            input = valueInput,
             seekBar = valueSeekBar,
-            onValueChanged = { value, _ -> updateBlur(value, notify = true) }
+            onValueChanged = { value -> updateBlur(value, notify = true) }
         )
         offButton.setOnClickListener { selectOff(notify = true) }
         castDirectionButton.setOnClickListener {
@@ -58,7 +51,6 @@ class ZaintShadowOptionsPanel(private val topContainer: ViewGroup, optionsContai
             changeInnerDirection(innerDirection?.next() ?: ShadowCastDirection.DOWN_RIGHT, notify = true)
         }
         groundButton.setOnClickListener { selectGround(notify = true) }
-        configureBlurInput()
         updateBlur(blur, notify = false)
         selectOff(notify = false)
     }
@@ -171,12 +163,6 @@ class ZaintShadowOptionsPanel(private val topContainer: ViewGroup, optionsContai
         if (notify && previousCastDirection != null) callback?.onCastDirectionChanged(null)
         if (notify && previousInnerDirection != null) callback?.onInnerDirectionChanged(null)
         if (notify) callback?.onGroundShadowChanged(true)
-    }
-
-    private fun configureBlurInput() {
-        valueInput.inputType = InputType.TYPE_CLASS_NUMBER
-        valueInput.filters = arrayOf<InputFilter>(DefaultNumberRangeFilter(MIN_BLUR, MAX_BLUR))
-        blurControl.setRange(MIN_BLUR, MAX_BLUR, blur)
     }
 
     private fun updateBlur(value: Int, notify: Boolean) {

@@ -1,18 +1,13 @@
 package de.zwegen.zpaint.ui.tools
 
 import android.graphics.Paint
-import android.content.res.ColorStateList
-import android.text.InputFilter
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.EditText
 import android.widget.SeekBar
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.button.MaterialButtonToggleGroup
-import androidx.core.content.ContextCompat
 import de.zwegen.zpaint.R
-import de.zwegen.zpaint.tools.helper.DefaultNumberRangeFilter
 import de.zwegen.zpaint.tools.options.BrushPreset
 import de.zwegen.zpaint.tools.options.ZaintBrushOptions
 import de.zwegen.zpaint.tools.options.BrushToolPreview
@@ -32,9 +27,7 @@ class ZaintBrushOptionsPanel(
     private val onBrushPresetSelected: ((BrushPreset) -> Unit)? = null,
     private val onPipetteSelected: (() -> Unit)? = null
 ) : ZaintBrushOptions {
-    private val widthInput: EditText
     private val widthSlider: SeekBar
-    private val softnessInput: EditText
     private val softnessSlider: SeekBar
     private val capButtons: MaterialButtonToggleGroup
     private val presetButtons: MaterialButtonToggleGroup
@@ -74,38 +67,29 @@ class ZaintBrushOptionsPanel(
         linePreset = panel.findViewById(R.id.zpaint_brush_preset_line)
         pipetteButton = panel.findViewById(R.id.zpaint_brush_pipette)
         widthSlider = panel.findViewById(R.id.zpaint_stroke_width_seek_bar)
-        widthInput = panel.findViewById(R.id.zpaint_stroke_width_width_text)
         softnessSlider = panel.findViewById(R.id.zpaint_stroke_softness_seek_bar)
-        softnessInput = panel.findViewById(R.id.zpaint_stroke_softness_text)
         preview = panel.findViewById(R.id.zpaint_brush_tool_preview)
         previewArea = panel.findViewById(R.id.zpaint_brush_preview_layout)
         topArea = panel.findViewById(R.id.zpaint_stroke_top_layout)
         bottomArea = panel.findViewById(R.id.zpaint_stroke_bottom_layout)
         softnessArea = panel.findViewById(R.id.zpaint_stroke_softness_layout)
 
-        widthInput.filters = arrayOf<InputFilter>(DefaultNumberRangeFilter(MIN_WIDTH, MAX_WIDTH))
-        softnessInput.filters = arrayOf<InputFilter>(DefaultNumberRangeFilter(0, MAX_SOFTNESS))
         configureVisibility()
         widthControl = ZaintTopNumberSlider(
-            input = widthInput,
             seekBar = widthSlider,
-            onValueChanged = { width, _ ->
+            onValueChanged = { width ->
                 listener?.onStrokeWidthSelected(width)
                 preview.invalidate()
             }
         )
         widthControl.setRange(MIN_WIDTH, MAX_WIDTH, MIN_WIDTH)
         softnessControl = ZaintTopNumberSlider(
-            input = softnessInput,
             seekBar = softnessSlider,
-            onValueChanged = { softness, _ ->
+            onValueChanged = { softness ->
                 listener?.onBrushSoftnessSelected(softness)
             }
         )
         softnessControl.setRange(0, MAX_SOFTNESS, 0)
-        val softnessColor = ContextCompat.getColor(panel.context, R.color.zpaint_colorBrushSoftnessAccent)
-        softnessSlider.progressTintList = ColorStateList.valueOf(softnessColor)
-        softnessSlider.thumbTintList = ColorStateList.valueOf(softnessColor)
         roundCap.setOnClickListener { selectCap(Paint.Cap.ROUND) }
         squareCap.setOnClickListener { selectCap(Paint.Cap.SQUARE) }
         pencilPreset.setOnClickListener { selectPreset(BrushPreset.PENCIL) }

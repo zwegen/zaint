@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="ZPaintSplashTheme" parent="ZPaintSplashBaseTheme">
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/zpaint_splash_odin</item>
+    </style>
+</resources>

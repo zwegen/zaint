@@ -178,9 +178,9 @@
     <string name="text_tool_dialog_font_monospace">Monospace</string>
     <string name="text_tool_dialog_font_serif">Serif</string>
     <string name="text_tool_dialog_font_sans_serif">Sans Serif</string>
-    <string name="text_tool_dialog_font_inter">Sans</string>
-    <string name="text_tool_dialog_font_source_serif">Serif</string>
-    <string name="text_tool_dialog_font_caveat">Handwritten</string>
+    <string name="text_tool_dialog_font_inter" translatable="false">Sans</string>
+    <string name="text_tool_dialog_font_source_serif" translatable="false">Serif</string>
+    <string name="text_tool_dialog_font_caveat" translatable="false">Handwrite</string>
     <string name="text_tool_dialog_font_bangers" translatable="false">Anton</string>
     <string name="text_tool_dialog_font_search">Search</string>
     <string name="text_tool_dialog_font_search_hint">Search Google Fonts</string>
@@ -331,6 +331,7 @@
     <string name="dialog_scale_message">The image is too big to load. Tap OK to scale down the image automatically.</string>
 
     <string name="zpaint_zero_marker" translatable="false">0</string>
+    <string name="zaint_notice_close">Close</string>
     <string name="zpaint_close_symbol" translatable="false">X</string>
 
     <string name="dialog_save_jpg_quality_percentage">%1$d%%</string>

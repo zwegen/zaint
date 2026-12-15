@@ -4,6 +4,7 @@
 package de.zwegen.zpaint.tools.options
 
 import androidx.annotation.StringRes
+import de.zwegen.zpaint.ui.tools.MotifSettingsPanel
 
 enum class FilterRegion { TOTAL, AREA, AUTO }
 
@@ -13,6 +14,8 @@ interface FilterToolOptionsView {
     fun setTitle(titleResource: Int)
 
     fun setRange(min: Int, max: Int, value: Int)
+
+    fun setMotifSettingsListener(listener: (MotifSettingsPanel) -> Unit)
 
     fun setAreaModeVisible(visible: Boolean)
 

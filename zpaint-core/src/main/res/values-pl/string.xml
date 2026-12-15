@@ -26,21 +26,21 @@
     <string name="button_text">Tekst</string>
     <string name="button_shape">Naklejki</string>
     <string name="button_hand">Przesuwanie</string>
-    <string name="button_smudge">Rozmazywanie</string>
+    <string name="button_smudge">Rozmaż</string>
     <string name="button_warp">Deformacja</string>
     <string name="button_pixel">Pikselizacja</string>
     <string name="button_retouch">Retusz</string>
     <string name="button_replace">Zastąp</string>
     <string name="button_border">Obramowanie</string>
-    <string name="button_filter_invert">Odwrócenie kolorów</string>
+    <string name="button_filter_invert">Negatyw</string>
     <string name="button_filter_exposure">Ekspozycja</string>
     <string name="button_filter_brightness">Jasność</string>
     <string name="button_filter_contrast">Kontrast</string>
     <string name="button_filter_blur">Rozmycie</string>
-    <string name="button_filter_bloom">Poświata</string>
+    <string name="button_filter_bloom">Blask</string>
     <string name="button_filter_median">Mediana</string>
-    <string name="button_filter_bilateral">Filtr bilateralny</string>
-    <string name="button_filter_vibrance">Żywość kolorów</string>
+    <string name="button_filter_bilateral">Bilateralny</string>
+    <string name="button_filter_vibrance">Żywość</string>
     <string name="button_filter_saturation">Kolory</string>
     <string name="button_filter_hue">Odcień</string>
     <string name="button_filter_temperature">Ciepło</string>
@@ -50,7 +50,7 @@
     <string name="button_filter_sharpen">Wyostrzenie</string>
     <string name="button_filter_vignette">Winieta</string>
     <string name="button_filter_clarity">Wyrazistość</string>
-    <string name="button_filter_splash">Wybrany kolor</string>
+    <string name="button_filter_splash">1 kolor</string>
     <string name="button_filter_contours">Kontury</string>
     <string name="button_continue_line">Kontynuuj linię</string>
     <string name="button_checkmark">Zatwierdź</string>
@@ -287,7 +287,4 @@
     <string name="dialog_scale_title">Obraz jest zbyt duży, aby go wczytać</string>
     <string name="dialog_scale_message">Obraz jest zbyt duży, aby go wczytać. Dotknij OK, aby automatycznie go pomniejszyć.</string>
     <string name="dialog_save_jpg_quality_percentage">%1$d%%</string>
-    <string name="text_tool_dialog_font_inter">Bezszeryfowa</string>
-    <string name="text_tool_dialog_font_source_serif">Szeryfowa</string>
-    <string name="text_tool_dialog_font_caveat">Odręczna</string>
 </resources>

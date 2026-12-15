@@ -3,7 +3,6 @@ package de.zwegen.zpaint.ui.tools
 import android.graphics.Color
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
-import android.text.InputFilter
 import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
@@ -14,13 +13,10 @@ import android.widget.TextView
 import androidx.appcompat.widget.AppCompatSeekBar
 import androidx.appcompat.widget.SwitchCompat
 import androidx.core.content.ContextCompat
-import com.google.android.material.textfield.TextInputEditText
 import de.zwegen.zpaint.R
 import de.zwegen.zpaint.command.implementation.FillGradientDirection
-import de.zwegen.zpaint.tools.helper.DefaultNumberRangeFilter
 import de.zwegen.zpaint.tools.implementation.DEFAULT_TOLERANCE_IN_PERCENT
 import de.zwegen.zpaint.tools.options.ZaintFillOptions
-import java.util.Locale
 
 private const val MIN_TOLERANCE_PERCENT = 0
 private const val MAX_TOLERANCE_PERCENT = 100
@@ -33,7 +29,6 @@ class ZaintFillOptionsPanel(
     private val openColorPicker: () -> Unit
 ) : ZaintFillOptions {
     private val toleranceSlider: AppCompatSeekBar
-    private val toleranceInput: TextInputEditText
     private val gradientControls: LinearLayout
     private val colorSwatches: List<ImageButton>
     private val linearDirectionButton: ImageButton
@@ -61,9 +56,6 @@ class ZaintFillOptionsPanel(
         val fillControls = inflater.inflate(R.layout.dialog_zpaint_fill_tool, optionsContainer)
 
         toleranceSlider = toleranceControls.findViewById(R.id.zpaint_color_tolerance_seek_bar)
-        toleranceInput = toleranceControls.findViewById(
-            R.id.zpaint_fill_tool_dialog_color_tolerance_input
-        )
         gradientControls = fillControls.findViewById(R.id.zpaint_fill_gradient_controls)
         primaryColor = ContextCompat.getColor(fillControls.context, R.color.zpaint_colorPrimary)
         colorSwatches = listOf(
@@ -82,21 +74,9 @@ class ZaintFillOptionsPanel(
             listener?.onFillAntialiasingChanged(checked)
         }
 
-        toleranceInput.filters = arrayOf(
-            InputFilter { source, _, _, destination, dstart, dend ->
-                val proposed = destination.toString().replaceRange(dstart, dend, source)
-                if (proposed.isEmpty() || proposed.toIntOrNull() in MIN_TOLERANCE_PERCENT..MAX_TOLERANCE_PERCENT) {
-                    null
-                } else {
-                    ""
-                }
-            },
-            DefaultNumberRangeFilter(MIN_TOLERANCE_PERCENT, MAX_TOLERANCE_PERCENT)
-        )
         toleranceControl = ZaintTopNumberSlider(
-            input = toleranceInput,
             seekBar = toleranceSlider,
-            onValueChanged = { value, _ -> listener?.onToleranceSelected(value) }
+            onValueChanged = { value -> listener?.onToleranceSelected(value) }
         )
         toleranceControl.setRange(MIN_TOLERANCE_PERCENT, MAX_TOLERANCE_PERCENT, DEFAULT_TOLERANCE_IN_PERCENT)
         connectPaletteControls()

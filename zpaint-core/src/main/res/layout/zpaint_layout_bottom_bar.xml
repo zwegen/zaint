@@ -29,7 +29,8 @@
             tools:ignore="UseCompoundDrawables">
             <ImageView
                 style="@style/ZPaintToolSelectionButtonImageView"
-                android:src="@drawable/ic_zpaint_tool_pipette"
+                android:src="@drawable/ic_zpaint_tool_pipette_menu"
+                android:tint="@null"
                 android:contentDescription="@string/button_pipette" />
             <TextView
                 style="@style/ZPaintToolSelectionButtonTextView"
@@ -43,6 +44,7 @@
             <ImageView
                 style="@style/ZPaintToolSelectionButtonImageView"
                 android:src="@drawable/ic_zpaint_tool_eraser"
+                android:tint="@null"
                 android:contentDescription="@string/button_eraser" />
             <TextView
                 style="@style/ZPaintToolSelectionButtonTextView"
@@ -69,6 +71,7 @@
             <ImageView
                 style="@style/ZPaintToolSelectionButtonImageView"
                 android:src="@drawable/ic_zpaint_tool_fill"
+                android:tint="@null"
                 android:contentDescription="@string/button_fill" />
             <TextView
                 style="@style/ZPaintToolSelectionButtonTextView"
@@ -126,6 +129,7 @@
             <ImageView
                 style="@style/ZPaintToolSelectionButtonImageView"
                 android:src="@drawable/ic_zpaint_tool_smudge"
+                android:tint="@null"
                 android:contentDescription="@string/button_smudge" />
             <TextView
                 style="@style/ZPaintToolSelectionButtonTextView"
@@ -144,6 +148,7 @@
             <ImageView
                 style="@style/ZPaintToolSelectionButtonImageView"
                 android:src="@drawable/ic_zpaint_tool_retouch"
+                android:tint="@null"
                 android:contentDescription="@string/button_retouch" />
             <TextView
                 style="@style/ZPaintToolSelectionButtonTextView"
@@ -251,8 +256,9 @@
             style="@style/ZPaintToolSelectionButton"
             tools:ignore="UseCompoundDrawables">
             <ImageView
-                style="@style/ZPaintToolSelectionButtonImageView"
-                android:src="@drawable/ic_zpaint_tool_warp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ic_zpaint_tool_warp_menu"
                 android:contentDescription="@string/button_warp" />
             <TextView
                 style="@style/ZPaintToolSelectionButtonTextView"

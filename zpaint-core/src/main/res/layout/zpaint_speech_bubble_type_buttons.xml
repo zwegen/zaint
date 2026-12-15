@@ -41,15 +41,4 @@
         app:iconGravity="textStart"
         app:iconPadding="0dp" />
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/zpaint_speech_bubble_thought"
-        style="@style/SelectionToolSquareButtonStyle"
-        android:layout_width="44dp"
-        android:layout_height="44dp"
-        android:checkable="true"
-        android:contentDescription="@string/speech_bubble_thought"
-        app:icon="@drawable/ic_zpaint_speech_bubble_thought"
-        app:iconGravity="textStart"
-        app:iconPadding="0dp" />
-
 </com.google.android.material.button.MaterialButtonToggleGroup>

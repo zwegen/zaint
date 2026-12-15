@@ -1,15 +1,16 @@
 package de.zwegen.zpaint.tools.implementation
 
 import android.graphics.Path
+import android.graphics.PathMeasure
 import android.graphics.PointF
 import android.graphics.RectF
-import kotlin.math.abs
+import kotlin.math.PI
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.hypot
-import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sin
+import kotlin.math.sqrt
 
 /**
  * Shared drawing geometry for all speech-bubble bodies and tails.
@@ -18,10 +19,14 @@ import kotlin.math.sin
  * preview and committed bitmap from drifting apart as the tool evolves.
  */
 internal object SpeechBubbleGeometry {
-    const val TAIL_BASE_HALF_WIDTH = 24f
+    private const val TAIL_BASE_HALF_WIDTH = 24f
+    private const val TAIL_WIDTH_GROWTH = 0.17f
 
-    private const val CLOUD_TAIL_ATTACHMENT_WIDTH = 0.50f
-    private const val CLOUD_TAIL_ATTACHMENT_HEIGHT = 0.38f
+    fun defaultTailFor(type: SpeechBubbleType, width: Float, height: Float): PointF {
+        // Measured from the cloud edge, keep two thirds of the original exposed tail.
+        val scale = if (type == SpeechBubbleType.CLOUD) 0.797f else 1f
+        return PointF(width * 0.28f * scale, height * 0.84f * scale)
+    }
 
     fun bodyPath(type: SpeechBubbleType, width: Float, height: Float): Path = when (type) {
         SpeechBubbleType.OVAL, SpeechBubbleType.THOUGHT -> Path().apply {
@@ -35,31 +40,73 @@ internal object SpeechBubbleGeometry {
         SpeechBubbleType.CLOUD -> cloudBodyPath(width, height)
     }
 
-    fun tailPath(type: SpeechBubbleType, width: Float, height: Float, tail: PointF, lineWidth: Float): Path {
-        val attachment = tailAttachmentPoint(type, width, height, tail)
-        val angle = atan2(tail.y, tail.x)
-        val tangentX = -sin(angle) * TAIL_BASE_HALF_WIDTH
-        val tangentY = cos(angle) * TAIL_BASE_HALF_WIDTH
-        val directionX = cos(angle)
-        val directionY = sin(angle)
-        val overlap = max(lineWidth * 2f, TAIL_BASE_HALF_WIDTH * 0.9f)
-        val startX = attachment.x + tangentX - directionX * overlap
-        val startY = attachment.y + tangentY - directionY * overlap
-        val endX = attachment.x - tangentX - directionX * overlap
-        val endY = attachment.y - tangentY - directionY * overlap
-        return Path().apply {
-            moveTo(startX, startY)
-            lineTo(tail.x, tail.y)
-            lineTo(endX, endY)
+    fun bubblePath(type: SpeechBubbleType, width: Float, height: Float, tip: PointF): Path {
+        val body = bodyPath(type, width, height)
+        if (width <= 0f || height <= 0f || (tip.x == 0f && tip.y == 0f)) return body
+
+        val contour = PathMeasure(body, true)
+        val perimeter = contour.length
+        if (perimeter == 0f) return body
+        val point = FloatArray(2)
+        val middle = distanceInTipDirection(contour, tip, point)
+        contour.getPosTan(middle, point, null)
+        val exposedLength = hypot(tip.x, tip.y) - hypot(point[0], point[1])
+        if (exposedLength <= 0f) return body
+
+        val startTip = defaultTailFor(type, width, height)
+        val startMiddle = distanceInTipDirection(contour, startTip, point)
+        contour.getPosTan(startMiddle, point, null)
+        val startLength = hypot(startTip.x, startTip.y) - hypot(point[0], point[1])
+
+        // Measure along the actual outline, including the rounded corners and cloud lobes.
+        val halfBase = tailBaseHalfWidth(min(width, height), exposedLength - startLength)
+        val tail = Path().apply {
+            moveTo(0f, 0f)
+            contour.getPosTan((middle - halfBase + perimeter) % perimeter, point, null)
+            lineTo(point[0], point[1])
+            lineTo(tip.x, tip.y)
+            contour.getPosTan((middle + halfBase) % perimeter, point, null)
+            lineTo(point[0], point[1])
             close()
         }
+        // Overlap all the way to the center: no separate base edge is ever stroked.
+        body.op(tail, Path.Op.UNION)
+        return body
     }
 
-    fun tailAttachmentPoint(type: SpeechBubbleType, width: Float, height: Float, tail: PointF): PointF {
+    internal fun tailBaseHalfWidth(shortSide: Float, extraLength: Float): Float {
+        val initial = min(TAIL_BASE_HALF_WIDTH, shortSide / 4f)
+        // Each side grows by half the total width gain, measured along the outline.
+        return min(shortSide / 3f, initial + extraLength.coerceAtLeast(0f) * TAIL_WIDTH_GROWTH / 2f)
+    }
+
+    private fun distanceInTipDirection(contour: PathMeasure, tip: PointF, point: FloatArray): Float {
+        // All three bodies wind clockwise around their center, crossing each ray once.
+        contour.getPosTan(0f, point, null)
+        val startAngle = atan2(point[1].toDouble(), point[0].toDouble())
+        fun angleFromStart(x: Float, y: Float): Double {
+            val angle = atan2(y.toDouble(), x.toDouble()) - startAngle
+            return if (angle < 0.0) angle + 2 * PI else angle
+        }
+        val target = angleFromStart(tip.x, tip.y)
+        var lower = 0f
+        var upper = contour.length
+        repeat(22) {
+            val middle = (lower + upper) / 2f
+            contour.getPosTan(middle, point, null)
+            if (angleFromStart(point[0], point[1]) < target) lower = middle else upper = middle
+        }
+        return (lower + upper) / 2f
+    }
+
+    fun thoughtAttachmentPoint(width: Float, height: Float, tail: PointF): PointF {
         val angle = atan2(tail.y, tail.x)
-        val attachmentWidth = if (type == SpeechBubbleType.CLOUD) width * CLOUD_TAIL_ATTACHMENT_WIDTH else width
-        val attachmentHeight = if (type == SpeechBubbleType.CLOUD) height * CLOUD_TAIL_ATTACHMENT_HEIGHT else height
-        return outlinePoint(attachmentWidth, attachmentHeight, angle, type != SpeechBubbleType.ROUNDED_RECTANGLE)
+        val cosine = cos(angle)
+        val sine = sin(angle)
+        val radiusX = width / 2f
+        val radiusY = height / 2f
+        val scale = 1f / sqrt((cosine * cosine) / (radiusX * radiusX) + (sine * sine) / (radiusY * radiusY))
+        return PointF(cosine * scale, sine * scale)
     }
 
     private fun cloudBodyPath(width: Float, height: Float): Path {
@@ -76,20 +123,5 @@ internal object SpeechBubbleGeometry {
             cubicTo(-halfWidth * 0.446f, halfHeight * 0.624f, -halfWidth * 0.675f, halfHeight * 0.595f, -halfWidth * 0.621f, halfHeight * 0.435f)
             close()
         }
-    }
-
-    private fun outlinePoint(width: Float, height: Float, angle: Float, oval: Boolean): PointF {
-        val cosine = cos(angle)
-        val sine = sin(angle)
-        if (oval) {
-            val radiusX = width / 2f
-            val radiusY = height / 2f
-            val scale = 1f / kotlin.math.sqrt((cosine * cosine) / (radiusX * radiusX) + (sine * sine) / (radiusY * radiusY))
-            return PointF(cosine * scale, sine * scale)
-        }
-        val halfWidth = width / 2f
-        val halfHeight = height / 2f
-        val scale = min(halfWidth / abs(cosine).coerceAtLeast(0.0001f), halfHeight / abs(sine).coerceAtLeast(0.0001f))
-        return PointF(cosine * scale, sine * scale)
     }
 }

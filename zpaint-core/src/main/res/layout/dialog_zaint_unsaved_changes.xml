@@ -33,7 +33,7 @@
         android:orientation="horizontal">
 
         <androidx.appcompat.widget.AppCompatButton
-            style="@style/ZaintDialogAction.Secondary"
+            style="@style/ZaintDialogAction.Danger"
             android:id="@+id/zaint_unsaved_changes_discard"
             android:layout_width="0dp"
             android:layout_height="48dp"

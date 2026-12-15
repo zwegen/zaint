@@ -8,4 +8,12 @@
     <string name="selection_motif_failed">Nie zaznaczono obiektu. Dotknij go ponownie.</string>
     <string name="selection_motif_cancel">Wyczyść zaznaczenie</string>
     <string name="selection_cutout_done">Wyodrębniono · Oryginał ukryty</string>
+    <string name="motif_settings_title">Wybór obiektu</string>
+    <string name="motif_settings_sensitivity">Czułość</string>
+    <string name="motif_settings_hardness">Twardość krawędzi</string>
+    <string name="motif_settings_border">Szerokość obramowania</string>
+    <string name="motif_settings_smoothing">Wygładzanie</string>
+    <string name="motif_settings_holes">Wypełnianie luk</string>
+    <string name="motif_settings_reset">Resetuj</string>
+    <string name="magic_touch_hint">Te ustawienia możesz też otworzyć, przytrzymując przycisk wyboru obiektu w narzędziu „Zaznaczenie” lub przycisk „Auto” w filtrach.</string>
 </resources>

@@ -131,10 +131,6 @@
     <string name="perspective_invalid_selection">Mova os cantos para formar uma area valida.</string>
     <string name="text_tool_dialog_outline">Contorno</string>
     <string name="text_tool_dialog_shadow">Sombra</string>
-    <string name="text_tool_dialog_font_inter">Sem serifa</string>
-    <string name="text_tool_dialog_font_source_serif">Com serifa</string>
-    <string name="text_tool_dialog_font_caveat">Manuscrita</string>
-    <string name="text_tool_dialog_font_bangers" translatable="false">Anton</string>
     <string name="brush_preset_pencil">Lapis</string>
     <string name="brush_preset_brush">Pincel</string>
     <string name="brush_preset_marker">Marcador</string>

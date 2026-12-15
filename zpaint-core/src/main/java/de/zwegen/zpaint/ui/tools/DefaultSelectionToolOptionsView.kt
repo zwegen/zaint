@@ -16,6 +16,7 @@ class DefaultSelectionToolOptionsView(rootView: ViewGroup) : SelectionToolOption
     private val circleButton: MaterialButton
     private val freeButton: MaterialButton
     private val motifButton: MaterialButton
+    private val motifControls: MotifSettingsPanel
     private val deleteButton: MaterialButton
     private val copyButton: MaterialButton
     private val cutButton: MaterialButton
@@ -28,6 +29,7 @@ class DefaultSelectionToolOptionsView(rootView: ViewGroup) : SelectionToolOption
         copyButton.visibility = if (motif) View.GONE else View.VISIBLE
         cutButton.visibility = copyButton.visibility
         if (!motif) {
+            motifControls.collapse()
             motifButton.setIconResource(R.drawable.ic_zpaint_selection_motif)
             motifButton.contentDescription = motifButton.context.getString(R.string.selection_tool_shape_motif)
         }
@@ -61,7 +63,7 @@ class DefaultSelectionToolOptionsView(rootView: ViewGroup) : SelectionToolOption
     override fun showCutoutConfirmation() {
         selectionToolOptionsView.post {
             if (selectionToolOptionsView.isAttachedToWindow) {
-                Snackbar.make(selectionToolOptionsView, R.string.selection_cutout_done, Snackbar.LENGTH_SHORT).show()
+                Snackbar.make(selectionToolOptionsView, R.string.selection_cutout_done, TOOL_HINT_DURATION_MS).show()
             }
         }
     }
@@ -72,6 +74,10 @@ class DefaultSelectionToolOptionsView(rootView: ViewGroup) : SelectionToolOption
             else R.drawable.ic_zpaint_selection_motif
         )
         motifButton.contentDescription = motifButton.context.getString(target.label)
+    }
+
+    override fun setMotifSettingsListener(listener: (MotifSettingsPanel) -> Unit) {
+        motifButton.onMotifSettingsHold { listener(motifControls) }
     }
 
     override fun setCallback(callback: ZaintClipboardOptions.Callback) {
@@ -100,6 +106,7 @@ class DefaultSelectionToolOptionsView(rootView: ViewGroup) : SelectionToolOption
         circleButton = selectionToolOptionsRoot.findViewById(R.id.action_shape_circle)
         freeButton = selectionToolOptionsRoot.findViewById(R.id.action_shape_free)
         motifButton = selectionToolOptionsRoot.findViewById(R.id.action_shape_motif)
+        motifControls = selectionToolOptionsRoot.findViewById(R.id.motif_controls)
         copyButton = selectionToolOptionsRoot.findViewById(R.id.action_copy)
         deleteButton = selectionToolOptionsRoot.findViewById(R.id.action_delete)
         cutButton = selectionToolOptionsRoot.findViewById(R.id.action_cut)

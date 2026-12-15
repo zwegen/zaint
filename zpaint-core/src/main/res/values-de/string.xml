@@ -11,7 +11,7 @@
     <string name="button_import_image">Import</string>
     <string name="button_eraser">Radierer</string>
     <string name="button_transform">Anpassen</string>
-    <string name="button_perspective">Perspektive</string>
+    <string name="button_perspective">Neigung</string>
     <string name="button_place">Platzieren</string>
     <string name="button_rotate">Drehen</string>
     <string name="button_align">Ausrichten</string>
@@ -42,9 +42,9 @@
     <string name="button_filter_vibrance">Dynamik</string>
     <string name="button_filter_saturation">Farben</string>
     <string name="button_filter_hue">Farbton</string>
-    <string name="button_filter_temperature">Temperatur</string>
+    <string name="button_filter_temperature">Wärme</string>
     <string name="button_filter_highlights">Lichter</string>
-    <string name="button_filter_shadows">Schatten</string>
+    <string name="button_filter_shadows">Tiefen</string>
     <string name="button_filter_sepia">Sepia</string>
     <string name="button_filter_sharpen">Schärfe</string>
     <string name="button_filter_vignette">Vignette</string>
@@ -65,8 +65,8 @@
     <string name="selection_tool_shape_free">Freie Auswahl</string>
     <string name="selection_tool_delete">Auswahl löschen</string>
     <string name="selection_tool_free_hint">Zeichne zuerst eine freie Auswahl.</string>
-    <string name="dialog_error_save_title">Fehler Laden/Speichern Datei</string>
-    <string name="dialog_error_sdcard_text">Überprüfe das Bild oder die SD-Karte!</string>
+    <string name="dialog_error_save_title">Speichern fehlgeschlagen</string>
+    <string name="dialog_error_sdcard_text">Prüfe den verfügbaren Speicherplatz oder wähle einen anderen Speicherort.</string>
     <string name="dialog_warning_new_image">Änderungen speichern?</string>
     <string name="help_content_eraser">Entferne Teile des Bildes mit einem Radiergummi.</string>
     <string name="help_content_brush">Mit dem Größen-Regler stellst du die Breite des Pinsels ein. Über die Pinsel-Buttons kannst du zwischen einem harten oder weichen Pinsel, Marker, Kalligrafie oder Pfeil wählen.</string>
@@ -110,7 +110,7 @@
     <string name="help_content_filter_vibrance">Verstärkt vor allem schwache Farben, ohne bereits kräftige Farben zu stark zu verändern. Mit dem Regler stellst du die Stärke ein.</string>
     <string name="help_content_filter_temperature">Macht das Bild kühler oder wärmer. Nach links wird es blauer, nach rechts gelber oder rötlicher.</string>
     <string name="help_content_filter_highlights">Verändert nur die hellen Bereiche des Bildes. Mit dem Regler machst du Lichter heller oder dunkler.</string>
-    <string name="help_content_filter_shadows">Verändert nur die dunklen Bereiche des Bildes. Mit dem Regler machst du Schatten heller oder dunkler.</string>
+    <string name="help_content_filter_shadows">Verändert nur die dunklen Bereiche des Bildes. Mit dem Regler machst du Tiefen heller oder dunkler.</string>
     <string name="help_content_filter_sepia">Gibt dem Bild einen warmen, bräunlichen Sepia-Look. Mit dem Regler stellst du die Stärke ein.</string>
     <string name="help_content_filter_sharpen">Macht Kanten und Details deutlicher. Mit dem Regler stellst du die Schärfe ein.</string>
     <string name="help_content_filter_vignette">Verdunkelt die Bildränder und lenkt den Blick zur Mitte. Mit dem Regler stellst du die Stärke ein.</string>
@@ -195,7 +195,7 @@
     <string name="filter_tool_dialog_hue_title">Farbton</string>
     <string name="filter_tool_dialog_temperature_title">Temperatur</string>
     <string name="filter_tool_dialog_highlights_title">Lichter</string>
-    <string name="filter_tool_dialog_shadows_title">Schatten</string>
+    <string name="filter_tool_dialog_shadows_title">Tiefen</string>
     <string name="filter_tool_dialog_sepia_title">Sepia</string>
     <string name="filter_tool_dialog_sharpen_title">Schärfen</string>
     <string name="filter_tool_dialog_vignette_title">Stärke</string>
@@ -236,8 +236,8 @@
     <string name="layer_merged">Ebenen zusammengefügt</string>
     <string name="layer_background">Ebenenhintergrund</string>
     <string name="layer_preview">Ebenenvorschau</string>
-    <string name="dialog_loading_image_failed_title">Fehler beim Laden vom Bild</string>
-    <string name="dialog_loading_image_failed_text">Kein gültiges Bild</string>
+    <string name="dialog_loading_image_failed_title">Die Datei ist möglicherweise beschädigt oder das Bildformat wird nicht unterstützt.</string>
+    <string name="dialog_loading_image_failed_text">Bild konnte nicht geöffnet werden</string>
     <string name="dialog_settings">Einstellungen</string>
     <string name="dialog_save_image_name">Bildname</string>
     <string name="dialog_save_image_format">Bildformat</string>
@@ -267,10 +267,6 @@
     <string name="text_tool_dialog_outline">Kontur</string>
     <string name="text_tool_dialog_shadow">Schatten</string>
     <string name="text_tool_dialog_background">Hintergrund</string>
-    <string name="text_tool_dialog_font_inter">Serifenlos</string>
-    <string name="text_tool_dialog_font_source_serif">Serif</string>
-    <string name="text_tool_dialog_font_caveat">Handschrift</string>
-    <string name="text_tool_dialog_font_bangers" translatable="false">Anton</string>
     <string name="dialog_save_remove_metadata">Metadaten entfernen</string>
     <string name="dialog_save_options">Optionen</string>
     <string name="zpaint_jpg_title_dialog" translatable="false">jpg</string>
@@ -292,6 +288,7 @@
     <string name="text_tool_dialog_case_lowercase">kleinbuchstaben</string>
     <string name="zpaint_app_name" translatable="false">Zaint</string>
     <string name="zpaint_zero_marker" translatable="false">0</string>
+    <string name="zaint_notice_close">Schließen</string>
     <string name="zpaint_close_symbol" translatable="false">X</string>
     <string name="dialog_save_jpg_quality_percentage">%1$d%%</string>
     <string name="fill_tool_view_mode">Leinwand verschieben und zoomen</string>

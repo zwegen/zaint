@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="filter_mode_auto">✦ Αυτόματο</string>
+    <string name="filter_mode_auto">Αυτόματο</string>
     <string name="filter_auto_objects_empty">Αντικείμενα: αγγίξτε ένα αντικείμενο στη φωτογραφία</string>
     <string name="filter_auto_background_empty">Φόντο: αγγίξτε ένα αντικείμενο για εξαίρεση</string>
     <string name="filter_auto_objects">Φίλτρο στα αντικείμενα · Αυτόματο για φόντο</string>

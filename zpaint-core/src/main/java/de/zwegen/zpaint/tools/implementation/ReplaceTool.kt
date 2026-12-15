@@ -45,7 +45,6 @@ class ReplaceTool(
     private var previewCenter: PointF? = null
     private var sizePreviewCenter: PointF? = null
     private var sourcePreviewCenter: PointF? = null
-    private var sourceHintCenter: PointF? = null
     private var brushSizeControlValue = lastBrushSizeControlValue
         .toInt()
         .coerceIn(MIN_BRUSH_SIZE, MAX_BRUSH_SIZE)
@@ -57,10 +56,6 @@ class ReplaceTool(
         synchronized(previewLock) {
             if (!hasMarking) sizePreviewCenter = null
         }
-        workspace.invalidate()
-    }
-    private val hideSourceHint = Runnable {
-        synchronized(previewLock) { sourceHintCenter = null }
         workspace.invalidate()
     }
     private val markingPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -91,7 +86,7 @@ class ReplaceTool(
     private val sourceHintPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.WHITE
         textAlign = Paint.Align.CENTER
-        typeface = Typeface.DEFAULT_BOLD
+        typeface = Typeface.create("sans-serif-condensed", Typeface.BOLD)
     }
     private val sourceHintOutlinePaint = Paint(sourceHintPaint).apply {
         color = Color.BLACK
@@ -125,7 +120,7 @@ class ReplaceTool(
                 previewCenter?.let { PointF(it.x, it.y) },
                 sizePreviewCenter?.let { PointF(it.x, it.y) },
                 sourcePreviewCenter?.let { PointF(it.x, it.y) },
-                sourceHintCenter?.let { PointF(it.x, it.y) },
+                phase == Phase.SOURCE && sourcePreviewCenter == null,
                 brushSize
             )
         }
@@ -154,8 +149,8 @@ class ReplaceTool(
             canvas.drawCircle(point.x, point.y, preview.brushSize / 2f, cursorOutlinePaintSnapshot)
             canvas.drawCircle(point.x, point.y, preview.brushSize / 2f, sourceCursorPaintSnapshot)
         }
-        preview.sourceHintCenter?.let { point ->
-            drawSourceHint(canvas, point, sourceHintPaintSnapshot, sourceHintOutlinePaintSnapshot)
+        if (preview.showSourceHint) {
+            drawSourceHint(canvas, sourceHintPaintSnapshot, sourceHintOutlinePaintSnapshot)
         }
         canvas.restore()
     }
@@ -165,11 +160,9 @@ class ReplaceTool(
         val selectsSource = synchronized(previewLock) { phase == Phase.SOURCE }
         if (selectsSource) {
             synchronized(previewLock) {
-                sourceHintCenter = null
                 sourcePreviewCenter = PointF(coordinate.x, coordinate.y)
                 previewCenter = null
             }
-            previewHandler.removeCallbacks(hideSourceHint)
             workspace.invalidate()
             return true
         }
@@ -229,7 +222,6 @@ class ReplaceTool(
             phase = Phase.SOURCE
             previewCenter = null
         }
-        showSourceHint()
         workspace.invalidate()
         return true
     }
@@ -238,7 +230,6 @@ class ReplaceTool(
 
     override fun resetInternalState(stateChange: Tool.StateChange) {
         previewHandler.removeCallbacks(hideSizePreview)
-        previewHandler.removeCallbacks(hideSourceHint)
         // Pinching sends MOVE_CANCELED to the active tool. Once the target is painted, that
         // gesture must only move or zoom the canvas; it must not discard the pending target.
         if (synchronized(previewLock) {
@@ -302,7 +293,6 @@ class ReplaceTool(
         maskPoints.clear()
         previewCenter = null
         sourcePreviewCenter = null
-        sourceHintCenter = null
         previousEventCoordinate = null
         hasMarking = false
         phase = Phase.TARGET
@@ -323,21 +313,14 @@ class ReplaceTool(
         previewHandler.postDelayed(hideSizePreview, SIZE_PREVIEW_DURATION_MS)
     }
 
-    private fun showSourceHint() {
-        val center = workspace.getCanvasPointFromSurfacePoint(
-            PointF(workspace.surfaceWidth / 2f, workspace.surfaceHeight / 2f)
-        )
-        synchronized(previewLock) { sourceHintCenter = center }
-        previewHandler.removeCallbacks(hideSourceHint)
-        previewHandler.postDelayed(hideSourceHint, SOURCE_HINT_DURATION_MS)
-    }
-
     private fun drawSourceHint(
         canvas: Canvas,
-        center: PointF,
         sourceHintPaint: Paint,
         sourceHintOutlinePaint: Paint
     ) {
+        val center = workspace.getCanvasPointFromSurfacePoint(
+            PointF(workspace.surfaceWidth / 2f, workspace.surfaceHeight / 2f)
+        )
         val scale = workspace.scale.coerceAtLeast(MIN_SCALE)
         sourceHintPaint.textSize = SOURCE_HINT_TEXT_SIZE_SP *
             contextCallback.displayMetrics.scaledDensity / scale
@@ -362,7 +345,7 @@ class ReplaceTool(
         val previewCenter: PointF?,
         val sizePreviewCenter: PointF?,
         val sourcePreviewCenter: PointF?,
-        val sourceHintCenter: PointF?,
+        val showSourceHint: Boolean,
         val brushSize: Float
     )
 
@@ -383,7 +366,6 @@ class ReplaceTool(
         const val CURSOR_OUTLINE_STROKE_WIDTH = 5f
         const val MIN_CURSOR_SCALE = 0.1f
         const val SIZE_PREVIEW_DURATION_MS = 700L
-        const val SOURCE_HINT_DURATION_MS = 1_000L
         const val SOURCE_HINT_TEXT_SIZE_SP = 20f
         const val SOURCE_HINT_OUTLINE_WIDTH_DP = 2f
         const val MIN_SCALE = 0.1f

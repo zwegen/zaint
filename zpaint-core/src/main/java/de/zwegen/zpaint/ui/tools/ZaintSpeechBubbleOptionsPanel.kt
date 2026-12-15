@@ -6,11 +6,8 @@ import android.view.ViewGroup
 import android.view.Gravity
 import android.widget.LinearLayout
 import android.widget.SeekBar
-import android.text.InputFilter
-import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.button.MaterialButtonToggleGroup
 import de.zwegen.zpaint.R
-import de.zwegen.zpaint.tools.helper.DefaultNumberRangeFilter
 import de.zwegen.zpaint.tools.implementation.SpeechBubbleType
 
 /** Top stroke-width control and the four fixed speech-bubble choices at the bottom. */
@@ -21,7 +18,6 @@ class ZaintSpeechBubbleOptionsPanel(
     private var callback: Callback? = null
     private val typeButtons: MaterialButtonToggleGroup
     private val strokeWidthSeekBar: SeekBar
-    private val strokeWidthInput: TextInputEditText
     private val typeButtonIds = mutableMapOf<SpeechBubbleType, Int>()
     private val strokeWidthControl: ZaintTopNumberSlider
 
@@ -35,18 +31,9 @@ class ZaintSpeechBubbleOptionsPanel(
             topContainer
         )
         strokeWidthSeekBar = strokeWidthControls.findViewById(R.id.zpaint_speech_bubble_stroke_width_seek_bar)
-        strokeWidthInput = strokeWidthControls.findViewById(R.id.zpaint_speech_bubble_stroke_width_input)
-        strokeWidthInput.filters = arrayOf(
-            InputFilter { source, _, _, destination, dstart, dend ->
-                val proposed = destination.toString().replaceRange(dstart, dend, source)
-                if (proposed.isEmpty() || proposed.toIntOrNull() in MIN_STROKE_WIDTH..MAX_STROKE_WIDTH) null else ""
-            },
-            DefaultNumberRangeFilter(MIN_STROKE_WIDTH, MAX_STROKE_WIDTH)
-        )
         strokeWidthControl = ZaintTopNumberSlider(
-            input = strokeWidthInput,
             seekBar = strokeWidthSeekBar,
-            onValueChanged = { value, _ -> callback?.onStrokeWidthChanged(value) }
+            onValueChanged = { value -> callback?.onStrokeWidthChanged(value) }
         )
         strokeWidthControl.setRange(MIN_STROKE_WIDTH, MAX_STROKE_WIDTH, DEFAULT_STROKE_WIDTH)
 
@@ -59,8 +46,7 @@ class ZaintSpeechBubbleOptionsPanel(
                 mapOf(
                     SpeechBubbleType.OVAL to R.id.zpaint_speech_bubble_oval,
                     SpeechBubbleType.ROUNDED_RECTANGLE to R.id.zpaint_speech_bubble_rectangle,
-                    SpeechBubbleType.CLOUD to R.id.zpaint_speech_bubble_cloud,
-                    SpeechBubbleType.THOUGHT to R.id.zpaint_speech_bubble_thought
+                    SpeechBubbleType.CLOUD to R.id.zpaint_speech_bubble_cloud
                 )
             )
             typeButtonIds.forEach { (type, id) ->

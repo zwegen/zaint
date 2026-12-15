@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingStart="@dimen/zaint_dialog_surface_padding"
+    android:paddingEnd="@dimen/zaint_dialog_surface_padding"
+    android:paddingTop="@dimen/zaint_dialog_surface_padding">
+
+    <ImageView
+        android:id="@+id/zaint_notice_warning"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_zpaint_dialog_warning"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/zaint_notice_title"
+        style="@style/ZaintDialogTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginEnd="8dp" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/zaint_notice_close"
+        style="@style/ZaintDialogClose"
+        android:contentDescription="@string/zaint_notice_close"
+        android:text="@string/zpaint_close_symbol" />
+</LinearLayout>

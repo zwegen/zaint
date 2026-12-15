@@ -131,10 +131,6 @@
     <string name="perspective_invalid_selection">Переместите углы так, чтобы получилась допустимая область.</string>
     <string name="text_tool_dialog_outline">Контур</string>
     <string name="text_tool_dialog_shadow">Тень</string>
-    <string name="text_tool_dialog_font_inter">Без засечек</string>
-    <string name="text_tool_dialog_font_source_serif">С засечками</string>
-    <string name="text_tool_dialog_font_caveat">Рукописный</string>
-    <string name="text_tool_dialog_font_bangers" translatable="false">Anton</string>
     <string name="brush_preset_pencil">Карандаш</string>
     <string name="brush_preset_brush">Кисть</string>
     <string name="brush_preset_marker">Маркер</string>
@@ -226,7 +222,7 @@
     <string name="button_shadow">Тень</string>
     <string name="zaint_shadow_unavailable_title">Невозможно создать тень</string>
     <string name="zaint_shadow_unavailable_message">Слой не содержит объекта или не имеет прозрачности.</string>
-    <string name="button_warp">Деформация</string>
+    <string name="button_warp">Пластика</string>
     <string name="button_filter_bloom">Свечение</string>
     <string name="button_filter_median">Медиана</string>
     <string name="button_filter_bilateral">Зеркало</string>

@@ -40,7 +40,7 @@
             android:layout_weight="1" />
 
         <androidx.appcompat.widget.AppCompatButton
-            style="@style/ZaintDialogAction.Primary"
+            style="@style/ZaintDialogAction.Danger"
             android:id="@+id/zaint_overwrite_confirm"
             android:layout_width="0dp"
             android:layout_height="48dp"

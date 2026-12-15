@@ -1,12 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
 
+    <string name="zaint_ui_font_family" translatable="false">sans-serif-condensed</string>
+
     <style name="ZPaintTitleTextStyle">
     <item name="android:textColor">@color/zpaint_colorAccent</item>
     <item name="android:textAppearance">@style/TextAppearance.AppCompat.Title</item>
     </style>
 
     <style name="ZPaintAlertDialog" parent="Theme.AppCompat.Light.Dialog.Alert">
+        <item name="buttonBarButtonStyle">@style/ZaintAlertTextButton</item>
+        <item name="fontFamily">@string/zaint_ui_font_family</item>
+        <item name="android:fontFamily">@string/zaint_ui_font_family</item>
         <item name="android:windowTitleStyle">@style/ZPaintTitleTextStyle</item>
         <item name="android:textColor">@color/zpaint_colorAccent</item>
         <item name="android:textColorLink">@color/zpaint_text_color_link</item>
@@ -19,7 +24,9 @@
         <item name="android:windowMinWidthMinor">0%</item>
     </style>
 
-    <style name="ZPaintSplashTheme" parent="Theme.AppCompat.Light.NoActionBar">
+    <style name="ZPaintSplashTheme" parent="ZPaintSplashBaseTheme" />
+
+    <style name="ZPaintSplashBaseTheme" parent="Theme.AppCompat.Light.NoActionBar">
         <item name="android:windowBackground">@drawable/zpaint_splash</item>
         <item name="android:statusBarColor">@color/zpaint_colorPrimaryDark</item>
         <item name="android:navigationBarColor">@color/zpaint_colorPrimaryDark</item>
@@ -58,6 +65,7 @@
     <style name="appBarLayout" parent="Widget.MaterialComponents.AppBarLayout.Primary" />
 
     <style name="DropdownMenu" parent="Theme.MaterialComponents.Light">
+        <item name="android:fontFamily">@string/zaint_ui_font_family</item>
         <item name="colorSecondary">@android:color/white</item>
     </style>
 
@@ -74,6 +82,7 @@
 
 
     <style name="ZPaintTheme.Base" parent="Theme.MaterialComponents.NoActionBar.Bridge">
+        <item name="android:fontFamily">@string/zaint_ui_font_family</item>
         <item name="android:windowBackground">@color/zpaint_colorPrimary</item>
         <item name="dialogTheme">@style/ZPaintAlertDialog</item>
         <item name="colorPrimary">@color/zpaint_colorPrimary</item>
@@ -158,6 +167,7 @@
     <style name="ZPaintToolSelectionButtonTextView">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@string/zaint_ui_font_family</item>
         <item name="android:textSize">12sp</item>
         <item name="android:textColor">@android:color/black</item>
         <item name="android:gravity">center_horizontal</item>
@@ -201,6 +211,7 @@
 
 
     <style name="BottomNavigationViewLabel" parent="@style/TextAppearance.AppCompat.Caption">
+        <item name="android:fontFamily">@string/zaint_ui_font_family</item>
         <item name="android:textSize">12sp</item>
     </style>
 
@@ -308,15 +319,35 @@
         <item name="android:textSize">20sp</item>
         <item name="android:textStyle">bold</item>
     </style>
+    <!-- Android 9+ uses weight 600; older versions use the bold system face. -->
+    <style name="ZaintAlertTextButton" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+        <item name="fontFamily">@string/zaint_ui_font_family</item>
+        <item name="android:fontFamily">@string/zaint_ui_font_family</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textFontWeight">600</item>
+    </style>
+    <style name="ZaintOutlinedTextButton" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="fontFamily">@string/zaint_ui_font_family</item>
+        <item name="android:fontFamily">@string/zaint_ui_font_family</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textFontWeight">600</item>
+    </style>
     <style name="ZaintDialogAction" parent="Widget.AppCompat.Button">
+        <item name="fontFamily">@string/zaint_ui_font_family</item>
+        <item name="android:fontFamily">@string/zaint_ui_font_family</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textFontWeight">600</item>
         <item name="android:backgroundTint">@null</item>
         <item name="backgroundTint">@null</item>
-        <item name="android:paddingStart">16dp</item>
-        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
         <item name="android:textColor">@android:color/white</item>
     </style>
     <style name="ZaintDialogAction.Secondary">
         <item name="android:background">@drawable/zpaint_save_cancel_button_bg</item>
+    </style>
+    <style name="ZaintDialogAction.Danger">
+        <item name="android:background">@drawable/zaint_dialog_danger_button_bg</item>
     </style>
     <style name="ZaintDialogAction.Primary">
         <item name="android:background">@drawable/zpaint_save_confirm_button_bg</item>

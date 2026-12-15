@@ -3,18 +3,14 @@ package de.zwegen.zpaint.ui.tools
 import android.annotation.SuppressLint
 import android.content.Context
 import android.graphics.Typeface
-import android.text.TextPaint
-import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.core.content.res.ResourcesCompat
 import androidx.recyclerview.widget.RecyclerView
-import com.google.android.material.chip.Chip
 import de.zwegen.zpaint.R
 import de.zwegen.zpaint.tools.GoogleFontRepository
 import de.zwegen.zpaint.tools.TextFont
-import kotlin.math.max
 
 /** Zaint's picker for built-in and locally installed fonts. */
 class ZaintFontPickerAdapter(
@@ -28,6 +24,9 @@ class ZaintFontPickerAdapter(
     private var fonts = initialFonts
     private var selectedPosition = 0
     private var previewTypefaces = fonts.map(::typefaceFor)
+
+    // Keep search-specific chip spacing out of recycled font previews.
+    override fun getItemViewType(position: Int): Int = if (position == fonts.size) 1 else 0
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): FontViewHolder =
         FontViewHolder(inflater.inflate(R.layout.zpaint_item_font, parent, false))
@@ -72,24 +71,16 @@ class ZaintFontPickerAdapter(
         }
 
     inner class FontViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        private val chip: Chip = itemView.findViewById(R.id.zpaint_font_type)
-        private val defaultTextSizePx = chip.textSize
-        private val minimumTextSizePx = 10f * chip.resources.displayMetrics.scaledDensity
-        private val maximumLabelWidthPx = 72f * chip.resources.displayMetrics.density
+        private val chip: ZaintFontChip = itemView.findViewById(R.id.zpaint_font_type)
 
         fun bindFont(font: TextFont, typeface: Typeface, selected: Boolean) {
             val fullLabel = font.builtInFont?.let { context.getString(it.label) }
                 ?: font.displayName.orEmpty().trim()
-            chip.setTextSize(TypedValue.COMPLEX_UNIT_PX, defaultTextSizePx)
-            chip.text = fullLabel
-            if (font.isCustom && chip.paint.measureText(fullLabel) > maximumLabelWidthPx) {
-                chip.text = fullLabel.substringBefore(' ')
-            }
-            fitLabelTextSize(typeface)
             chip.isChecked = selected
             chip.isChipIconVisible = false
             chip.isCheckedIconVisible = false
             chip.chipIcon = null
+            chip.showPreview(fullLabel, typeface)
             chip.setOnClickListener {
                 val position = layoutPosition
                 if (position in fonts.indices) {
@@ -105,32 +96,21 @@ class ZaintFontPickerAdapter(
                     false
                 }
             }
-            // Chip resets its text paint when its size changes, so set the preview font last.
-            chip.typeface = typeface
         }
 
         fun bindSearchAction() {
-            chip.text = context.getString(R.string.text_tool_dialog_font_search)
-            chip.typeface = Typeface.DEFAULT_BOLD
-            chip.setTextSize(TypedValue.COMPLEX_UNIT_PX, defaultTextSizePx)
+            chip.text = ""
+            chip.contentDescription = context.getString(R.string.text_tool_dialog_font_search)
             chip.isChecked = false
             chip.isChipIconVisible = true
             chip.isCheckedIconVisible = false
             chip.chipIcon = ResourcesCompat.getDrawable(context.resources, R.drawable.ic_zpaint_search, context.theme)
+            // ic_zpaint_search paints x=3..20.6 in its 24dp viewport. Keep 16dp to the ink.
+            val density = chip.resources.displayMetrics.density
+            chip.chipStartPadding = (16f - 3f) * density
+            chip.chipEndPadding = (16f - 3.4f) * density
             chip.setOnClickListener { onSearchRequested() }
             chip.setOnLongClickListener(null)
-        }
-
-        private fun fitLabelTextSize(typeface: Typeface) {
-            val previewPaint = TextPaint(chip.paint).apply {
-                this.typeface = typeface
-                textSize = defaultTextSizePx
-            }
-            val labelWidthPx = previewPaint.measureText(chip.text.toString())
-            if (labelWidthPx > maximumLabelWidthPx) {
-                val fittedTextSizePx = defaultTextSizePx * maximumLabelWidthPx / labelWidthPx
-                chip.setTextSize(TypedValue.COMPLEX_UNIT_PX, max(minimumTextSizePx, fittedTextSizePx))
-            }
         }
     }
 }

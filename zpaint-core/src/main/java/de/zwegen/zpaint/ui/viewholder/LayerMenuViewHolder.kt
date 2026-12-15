@@ -1,9 +1,11 @@
 package de.zwegen.zpaint.ui.viewholder
 
 import android.view.View
+import android.view.ViewGroup
 import com.google.android.material.navigation.NavigationView
 import de.zwegen.zpaint.R
 import de.zwegen.zpaint.contract.ZaintLayerContracts
+import de.zwegen.zpaint.ui.expandLayerTouchTargets
 
 /**
  * Zaint's adapter for enabling and disabling actions in the layer drawer.
@@ -19,6 +21,12 @@ class LayerMenuViewHolder(
     val layerMergeButton: View = navigationView.findViewById(R.id.zpaint_layer_side_nav_button_merge)
     val layerVisibilityButton: View = navigationView.findViewById(R.id.zpaint_layer_side_nav_button_visibility)
     val layerOpacityButton: View = navigationView.findViewById(R.id.zpaint_layer_side_nav_button_opacity)
+
+    init {
+        navigationView.findViewById<ViewGroup>(R.id.zpaint_layer_side_nav_menu).expandLayerTouchTargets(
+            layerAddButton, layerDuplicateButton, layerMergeButton, layerDeleteButton
+        )
+    }
 
     override fun isShown(): Boolean = navigationView.isShown
 

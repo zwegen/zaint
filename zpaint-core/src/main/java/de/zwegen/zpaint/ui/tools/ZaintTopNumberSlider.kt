@@ -15,38 +15,24 @@ internal fun snapToNeutralZero(value: Int, minimum: Int, maximum: Int): Int {
 }
 
 private const val ZERO_SNAP_THRESHOLD = 2
-// All number fields deliberately use the same outer width. Negative values such as -100
-// still fit inside this width; expanding only symmetric ranges makes their controls jump.
-private const val NUMBER_INPUT_EMS = 3
-private const val NEGATIVE_NUMBER_HORIZONTAL_PADDING_DP = 1
 private const val ZERO_MARKER_WIDTH_DP = 1
 private const val ZERO_MARKER_HEIGHT_DP = 8
 
-/**
- * Shared behaviour for the number field and horizontal slider at the top of a tool.
- * Tools keep their own range and callbacks; this class only keeps both controls in sync.
- */
+/** Top rows display a read-only value. Only the separate line-wrap dialog supplies an editor. */
 class ZaintTopNumberSlider(
-    private val input: EditText,
     private val seekBar: SeekBar,
-    private val onValueChanged: (value: Int, source: Source) -> Unit,
+    private val onValueChanged: (value: Int) -> Unit,
     private val onStartTracking: () -> Unit = {},
     private val onStopTracking: (value: Int) -> Unit = {},
     private val showZeroOverlay: Boolean = true,
-    private val normalize: (value: Int) -> Int = { it },
-    private val parse: (String) -> Int? = String::toIntOrNull
+    private val input: EditText? = null
 ) {
-    enum class Source { SLIDER, INPUT }
-
+    private val valueView = input ?: (seekBar.parent as TopSliderRow).value
     private var minimum = 0
     private var maximum = 100
     private var syncing = false
     private var zeroMarkerAttached = false
-    private val zeroMarker = ColorDrawable(input.currentTextColor).apply { alpha = 160 }
-    private val defaultPaddingLeft = input.paddingLeft
-    private val defaultPaddingTop = input.paddingTop
-    private val defaultPaddingRight = input.paddingRight
-    private val defaultPaddingBottom = input.paddingBottom
+    private val zeroMarker = ColorDrawable(valueView.currentTextColor).apply { alpha = 160 }
 
     init {
         seekBar.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
@@ -57,7 +43,7 @@ class ZaintTopNumberSlider(
                 if (!fromUser || syncing) return
                 val value = normalized(progress + minimum)
                 setValue(value)
-                onValueChanged(value, Source.SLIDER)
+                onValueChanged(value)
             }
 
             override fun onStartTrackingTouch(bar: SeekBar) = onStartTracking()
@@ -68,17 +54,22 @@ class ZaintTopNumberSlider(
                 onStopTracking(value)
             }
         })
+        if (input != null) bindEditor(input)
+    }
+
+    private fun bindEditor(input: EditText) {
+        input.setEms(3)
         input.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) = Unit
             override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) = Unit
 
             override fun afterTextChanged(s: Editable) {
                 if (syncing) return
-                val value = parse(s.toString()) ?: return
+                val value = s.toString().toIntOrNull() ?: return
                 if (value !in minimum..maximum) return
                 val normalizedValue = normalized(value)
                 setValue(normalizedValue)
-                onValueChanged(normalizedValue, Source.INPUT)
+                onValueChanged(normalizedValue)
             }
         })
         input.setOnFocusChangeListener { _, hasFocus ->
@@ -94,24 +85,16 @@ class ZaintTopNumberSlider(
         require(minimum <= maximum)
         this.minimum = minimum
         this.maximum = maximum
-        input.setEms(NUMBER_INPUT_EMS)
-        if (minimum < 0) {
-            val compactPadding = (NEGATIVE_NUMBER_HORIZONTAL_PADDING_DP * input.resources.displayMetrics.density).toInt()
-            input.setPadding(compactPadding, defaultPaddingTop, compactPadding, defaultPaddingBottom)
-        } else {
-            input.setPadding(defaultPaddingLeft, defaultPaddingTop, defaultPaddingRight, defaultPaddingBottom)
-        }
         seekBar.max = maximum - minimum
+        (seekBar.parent as? TopSliderRow)?.setTrackRange(minimum, maximum)
         updateZeroMarkerVisibility(showZeroOverlay && minimum < 0 && maximum > 0)
         setValue(value)
     }
 
     fun show(value: Int) = setValue(value)
 
-    private fun normalized(value: Int): Int = normalize(
+    private fun normalized(value: Int): Int =
         snapToNeutralZero(value.coerceIn(minimum, maximum), minimum, maximum)
-    )
-        .coerceIn(minimum, maximum)
 
     private fun setValue(value: Int) {
         val normalizedValue = normalized(value)
@@ -119,15 +102,15 @@ class ZaintTopNumberSlider(
         val progress = normalizedValue - minimum
         if (seekBar.progress != progress) seekBar.progress = progress
         val text = String.format(Locale.getDefault(), "%d", normalizedValue)
-        if (input.text.toString() != text) {
-            input.setText(text)
-            input.setSelection(text.length)
+        if (valueView.text.toString() != text) {
+            valueView.text = text
+            input?.setSelection(text.length)
         }
         syncing = false
     }
 
     private fun restoreLastValidValue() {
-        val value = parse(input.text.toString())
+        val value = valueView.text.toString().toIntOrNull()
         if (value == null || value !in minimum..maximum) {
             setValue(seekBar.progress + minimum)
         }

@@ -11,57 +11,26 @@
         android:layout_height="wrap_content"
         android:layout_alignParentTop="true">
 
-        <com.google.android.material.textfield.TextInputLayout
+        <de.zwegen.zpaint.ui.tools.TopSliderRow
             android:id="@+id/zpaint_transform_resize_percentage_input_layout"
-            style="@style/TextFieldTheme"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentStart="true"
-            android:layout_alignParentTop="true"
-            android:layout_margin="10dp">
+            style="@style/TopSliderRow">
 
-            <com.google.android.material.textfield.TextInputEditText
+            <TextView
                 android:id="@+id/zpaint_transform_resize_percentage_text"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/zpaint_round_rect_shape"
-                android:gravity="center"
-                android:imeOptions="actionDone"
-                android:importantForAutofill="no"
-                android:inputType="number"
-                android:layoutDirection="ltr"
-                android:minEms="3"
-                android:padding="4dp"
-                android:saveEnabled="false"
-                android:textColor="?attr/colorAccent"
-                android:textSize="14sp"
-                android:textStyle="bold"
-                tools:text="100" />
-        </com.google.android.material.textfield.TextInputLayout>
+                style="@style/TopSliderValue"
+                android:textSize="14sp" />
 
-        <SeekBar
-            android:id="@+id/zpaint_transform_resize_seekbar"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignTop="@id/zpaint_transform_resize_percentage_input_layout"
-            android:layout_alignBottom="@id/zpaint_transform_resize_percentage_input_layout"
-            android:layout_alignParentEnd="true"
-            android:layout_marginEnd="10dp"
-            android:layout_toEndOf="@id/zpaint_transform_resize_percentage_input_layout"
-            android:max="100"
-            android:minHeight="30dip"
-            android:progress="100" />
+            <SeekBar
+                android:id="@+id/zpaint_transform_resize_seekbar"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:max="100"
+                android:progress="100" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/zpaint_transform_resize_seekbar"
-            android:layout_alignParentEnd="true"
-            android:layout_marginEnd="14dp"
-            android:translationY="-8dp"
-            android:text="@string/slider_label_scale"
-            android:textColor="@color/zpaint_save_cancel_button"
-            android:textSize="12sp" />
+            <TextView
+                style="@style/TopSliderCaption"
+                android:text="@string/slider_label_scale" />
+        </de.zwegen.zpaint.ui.tools.TopSliderRow>
     </RelativeLayout>
 
     <ScrollView
@@ -96,7 +65,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/zpaint_transform_ratio_free"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                style="@style/ZaintOutlinedTextButton"
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_weight="1"
@@ -114,7 +83,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/zpaint_transform_ratio_square"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                style="@style/ZaintOutlinedTextButton"
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_weight="1"
@@ -132,7 +101,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/zpaint_transform_ratio_four_five"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                style="@style/ZaintOutlinedTextButton"
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_weight="1"
@@ -150,7 +119,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/zpaint_transform_ratio_sixteen_nine"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                style="@style/ZaintOutlinedTextButton"
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_weight="1"

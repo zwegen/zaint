@@ -26,7 +26,6 @@ private const val MIN_PERCENT = 1
 private const val MAX_PERCENT = 100
 
 class ZaintSmudgeOptionsPanel(container: ViewGroup) : ZaintSmudgeOptions {
-    private val widthInput: EditText
     private val widthSlider: SeekBar
     private val capChoices: ChipGroup
     private val roundCap: Chip
@@ -53,7 +52,6 @@ class ZaintSmudgeOptionsPanel(container: ViewGroup) : ZaintSmudgeOptions {
         roundCap = panel.findViewById(R.id.zpaint_stroke_ibtn_circle)
         squareCap = panel.findViewById(R.id.zpaint_stroke_ibtn_rect)
         widthSlider = panel.findViewById(R.id.zpaint_stroke_width_seek_bar)
-        widthInput = panel.findViewById(R.id.zpaint_stroke_width_width_text)
         preview = panel.findViewById(R.id.zpaint_brush_tool_preview)
         pressureInput = panel.findViewById(R.id.zpaint_smudge_tool_dialog_pressure_input)
         pressureSlider = panel.findViewById(R.id.zpaint_pressure_seek_bar)
@@ -62,17 +60,14 @@ class ZaintSmudgeOptionsPanel(container: ViewGroup) : ZaintSmudgeOptions {
         topOptions = panel.findViewById(R.id.zpaint_smudge_top_layout)
         bottomOptions = panel.findViewById(R.id.zpaint_smudge_bottom_layout)
 
-        widthInput.installRange(MIN_BRUSH_WIDTH)
         pressureInput.installRange(MIN_PERCENT)
         dragInput.installRange(MIN_PERCENT)
         widthControl = ZaintTopNumberSlider(
-            input = widthInput,
             seekBar = widthSlider,
-            onValueChanged = { width, _ ->
+            onValueChanged = { width ->
                 brushListener?.onStrokeWidthSelected(width)
                 preview.invalidate()
             },
-            parse = { it.toIntOrNull() ?: MIN_BRUSH_WIDTH }
         )
         widthControl.setRange(MIN_BRUSH_WIDTH, MAX_PERCENT, MIN_BRUSH_WIDTH)
         connectPercent(pressureInput, pressureSlider) { smudgeListener?.onPressurePercentSelected(it) }

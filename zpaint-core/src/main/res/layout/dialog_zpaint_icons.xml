@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -64,6 +65,10 @@
 
                 <Button
                     android:id="@+id/zpaint_icon_load_more_button"
+                    android:fontFamily="@string/zaint_ui_font_family"
+                    android:textStyle="bold"
+                    android:textFontWeight="600"
+                    app:fontFamily="@string/zaint_ui_font_family"
                     style="@style/ZPaintToolSection"
                     android:layout_width="wrap_content"
                     android:layout_gravity="center_horizontal"

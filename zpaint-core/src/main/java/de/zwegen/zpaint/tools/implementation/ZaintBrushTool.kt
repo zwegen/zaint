@@ -88,9 +88,6 @@ open class ZaintBrushTool(
 ) : ZaintToolBase(contextCallback, toolOptionsViewController, toolPaint, workspace, idlingResource, commandManager),
     BrushPresetChangeListener,
     BrushSoftnessChangeListener {
-    protected open val previewPaint: Paint
-        get() = toolPaint.previewPaint
-
     protected open val bitmapPaint: Paint
         get() = toolPaint.paint
 
@@ -148,7 +145,9 @@ open class ZaintBrushTool(
             return
         }
         val pathSnapshot = getPathSnapshot()
-        val previewPaintSnapshot = Paint(previewPaint)
+        val previewPaintSnapshot = brushStrokePreview(
+            toolPaint.previewPaint, toolPaint.color, eraser = toolType == ZaintToolKind.ERASER
+        )
         canvas.run {
             save()
             clipRect(0, 0, workspace.width, workspace.height)
@@ -523,7 +522,7 @@ open class ZaintBrushTool(
 
     private fun showActiveBrushSoftness() {
         brushToolOptionsView.showBrushSoftness(
-            visible = activePresetSupportsSoftness(),
+            visible = toolType != ZaintToolKind.ERASER && activePresetSupportsSoftness(),
             softness = activeBrushSoftness()
         )
     }
@@ -898,3 +897,20 @@ open class ZaintBrushTool(
 
     }
 }
+
+/** Live overlay only; never change the paint that will be committed to the active layer. */
+internal fun brushStrokePreview(source: Paint, selectedColor: Int, eraser: Boolean): Paint =
+    Paint(source).apply {
+        if (eraser || Color.alpha(selectedColor) == 0) {
+            shader = null
+            xfermode = null
+            color = TRANSPARENT_STROKE_PREVIEW_GRAY
+        }
+        if (eraser) {
+            pathEffect = null
+            maskFilter = null
+            isAntiAlias = false
+        }
+    }
+
+private const val TRANSPARENT_STROKE_PREVIEW_GRAY = 0x80505050.toInt()

@@ -206,7 +206,7 @@ object GpuFilterEngine {
             drawTexture(program, intermediateTexture, outputFrameBuffer, source.width, source.height) {
                 setTexelOffset(program, 0f, 1f / source.height)
             }
-            return readBitmap(source.width, source.height)
+            return readBitmap(source.width, source.height, premultiplied = true)
         } finally {
             GLES20.glBindFramebuffer(GLES20.GL_FRAMEBUFFER, 0)
             GLES20.glDeleteFramebuffers(2, intArrayOf(intermediateFrameBuffer, outputFrameBuffer), 0)
@@ -426,21 +426,35 @@ object GpuFilterEngine {
         return shader
     }
 
-    private fun readBitmap(width: Int, height: Int): Bitmap {
-        val pixelCount = checkedPixelCount(width, height)
-        val byteCount = checkedByteCount(pixelCount)
+    private fun readBitmap(width: Int, height: Int, premultiplied: Boolean = false): Bitmap {
+        val byteCount = checkedByteCount(checkedPixelCount(width, height))
         val pixelBytes = ByteBuffer.allocateDirect(byteCount)
         GLES20.glReadPixels(0, 0, width, height, GLES20.GL_RGBA, GLES20.GL_UNSIGNED_BYTE, pixelBytes)
         checkGlError("read pixels")
+        return bitmapFromRgbaReadback(width, height, pixelBytes, premultiplied)
+    }
 
-        val pixels = IntArray(pixelCount)
+    internal fun bitmapFromRgbaReadback(
+        width: Int,
+        height: Int,
+        pixelBytes: ByteBuffer,
+        premultiplied: Boolean
+    ): Bitmap {
         pixelBytes.position(0)
+        val pixels = IntArray(checkedPixelCount(width, height))
         for (readY in 0 until height) {
             for (x in 0 until width) {
-                val red = pixelBytes.get().toInt() and BYTE_MASK
-                val green = pixelBytes.get().toInt() and BYTE_MASK
-                val blue = pixelBytes.get().toInt() and BYTE_MASK
+                var red = pixelBytes.get().toInt() and BYTE_MASK
+                var green = pixelBytes.get().toInt() and BYTE_MASK
+                var blue = pixelBytes.get().toInt() and BYTE_MASK
                 val alpha = pixelBytes.get().toInt() and BYTE_MASK
+                // Blur averages the bitmap's already premultiplied RGBA. setPixels expects
+                // straight ARGB and will premultiply on write, so undo it before handing over.
+                if (premultiplied && alpha != BYTE_MASK) {
+                    red = unpremultiply(red, alpha)
+                    green = unpremultiply(green, alpha)
+                    blue = unpremultiply(blue, alpha)
+                }
                 pixels[readY * width + x] = (alpha shl ALPHA_SHIFT) or
                     (red shl RED_SHIFT) or
                     (green shl GREEN_SHIFT) or
@@ -452,6 +466,9 @@ object GpuFilterEngine {
             it.setPixels(pixels, 0, width, 0, 0, width, height)
         }
     }
+
+    private fun unpremultiply(channel: Int, alpha: Int): Int =
+        if (alpha == 0) 0 else ((channel * BYTE_MASK + alpha / 2) / alpha).coerceAtMost(BYTE_MASK)
 
     private fun checkedPixelCount(width: Int, height: Int): Int {
         val pixelCount = width.toLong() * height.toLong()

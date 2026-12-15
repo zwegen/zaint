@@ -88,6 +88,7 @@
             <ImageView
                 style="@style/ZPaintToolSelectionButtonImageView"
                 android:src="@drawable/ic_zpaint_filter_saturation"
+                android:tint="@null"
                 android:contentDescription="@string/button_filter_saturation" />
             <TextView
                 style="@style/ZPaintToolSelectionButtonTextView"
@@ -101,6 +102,7 @@
             <ImageView
                 style="@style/ZPaintToolSelectionButtonImageView"
                 android:src="@drawable/ic_zpaint_filter_hue"
+                android:tint="@null"
                 android:contentDescription="@string/button_filter_hue" />
             <TextView
                 style="@style/ZPaintToolSelectionButtonTextView"
@@ -114,6 +116,7 @@
             <ImageView
                 style="@style/ZPaintToolSelectionButtonImageView"
                 android:src="@drawable/ic_zpaint_filter_vibrance"
+                android:tint="@null"
                 android:contentDescription="@string/button_filter_vibrance" />
             <TextView
                 style="@style/ZPaintToolSelectionButtonTextView"
@@ -127,7 +130,7 @@
             <ImageView
                 style="@style/ZPaintToolSelectionButtonImageView"
                 android:src="@drawable/ic_zpaint_filter_sepia"
-                app:tint="@null"
+                android:tint="@null"
                 android:contentDescription="@string/button_filter_sepia" />
             <TextView
                 style="@style/ZPaintToolSelectionButtonTextView"
@@ -160,6 +163,7 @@
             <ImageView
                 style="@style/ZPaintToolSelectionButtonImageView"
                 android:src="@drawable/ic_zpaint_filter_temperature"
+                android:tint="@null"
                 android:contentDescription="@string/button_filter_temperature" />
             <TextView
                 style="@style/ZPaintToolSelectionButtonTextView"
@@ -242,8 +246,9 @@
             style="@style/ZPaintToolSelectionButton"
             tools:ignore="UseCompoundDrawables">
             <ImageView
-                style="@style/ZPaintToolSelectionButtonImageView"
-                android:src="@drawable/ic_zpaint_filter_median"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:src="@drawable/ic_zpaint_filter_median_menu"
                 android:contentDescription="@string/button_filter_median" />
             <TextView
                 style="@style/ZPaintToolSelectionButtonTextView"
@@ -284,7 +289,7 @@
             <ImageView
                 style="@style/ZPaintToolSelectionButtonImageView"
                 android:src="@drawable/ic_zpaint_filter_splash"
-                app:tint="@null"
+                android:tint="@null"
                 android:contentDescription="@string/button_filter_splash" />
             <TextView
                 style="@style/ZPaintToolSelectionButtonTextView"

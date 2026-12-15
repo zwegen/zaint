@@ -5,13 +5,11 @@ import android.text.Editable
 import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import android.widget.SeekBar
 import androidx.appcompat.widget.AppCompatEditText
 import androidx.appcompat.widget.AppCompatSeekBar
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.button.MaterialButtonToggleGroup
 import de.zwegen.zpaint.R
-import de.zwegen.zpaint.tools.helper.DefaultNumberRangeFilter
 import de.zwegen.zpaint.tools.options.ZaintTransformOptions
 import de.zwegen.zpaint.tools.options.ZaintTransformOptions.AspectRatio
 import java.text.NumberFormat
@@ -26,7 +24,6 @@ class ZaintTransformOptionsPanel(root: ViewGroup) : ZaintTransformOptions {
     private val widthInput: AppCompatEditText
     private val heightInput: AppCompatEditText
     private val resizeSlider: AppCompatSeekBar
-    private val resizePercentInput: AppCompatEditText
     private val ratioButtons: MaterialButtonToggleGroup
     private val freeRatioButton: MaterialButton
     private val squareRatioButton: MaterialButton
@@ -45,7 +42,6 @@ class ZaintTransformOptionsPanel(root: ViewGroup) : ZaintTransformOptions {
         widthInput = panel.findViewById(R.id.zpaint_transform_width_value)
         heightInput = panel.findViewById(R.id.zpaint_transform_height_value)
         resizeSlider = panel.findViewById(R.id.zpaint_transform_resize_seekbar)
-        resizePercentInput = panel.findViewById(R.id.zpaint_transform_resize_percentage_text)
         ratioButtons = panel.findViewById(R.id.zpaint_transform_ratio_toggle_group)
         freeRatioButton = panel.findViewById(R.id.zpaint_transform_ratio_free)
         squareRatioButton = panel.findViewById(R.id.zpaint_transform_ratio_square)
@@ -58,14 +54,9 @@ class ZaintTransformOptionsPanel(root: ViewGroup) : ZaintTransformOptions {
         widthInput.addTextChangedListener(widthWatcher)
         heightInput.addTextChangedListener(heightWatcher)
 
-        resizePercentInput.filters = arrayOf<InputFilter>(
-            DefaultNumberRangeFilter(MIN_PERCENT, MAX_PERCENT)
-        )
         resizeControl = ZaintTopNumberSlider(
-            input = resizePercentInput,
             seekBar = resizeSlider,
-            onValueChanged = { percent, _ -> listener?.onResizePercentChanged(percent) },
-            parse = { it.toIntOrNull() ?: MIN_PERCENT }
+            onValueChanged = { percent -> listener?.onResizePercentChanged(percent) },
         )
         resizeControl.setRange(MIN_PERCENT, MAX_PERCENT, resizeSlider.progress.coerceIn(MIN_PERCENT, MAX_PERCENT))
 

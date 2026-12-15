@@ -20,6 +20,7 @@ import de.zwegen.zpaint.command.implementation.MotifFilterCommand
 import de.zwegen.zpaint.command.implementation.ZaintCommandBatch
 import de.zwegen.zpaint.contract.ZaintLayerContracts
 import de.zwegen.zpaint.motif.MotifSelection
+import de.zwegen.zpaint.motif.MotifSettings
 import de.zwegen.zpaint.tools.ContextCallback
 import de.zwegen.zpaint.tools.Tool
 import de.zwegen.zpaint.tools.ToolPaint
@@ -411,6 +412,11 @@ class FilterTool(
         if (filterType != FilterType.INVERT) {
             filterToolOptionsView.setAreaModeVisible(supportsAreaMode())
             if (supportsAreaMode()) {
+                filterToolOptionsView.setMotifSettingsListener { panel ->
+                    if (!commandManager.isBusy) {
+                        panel.toggleShared { settings -> motif?.adjust(settings) }
+                    }
+                }
                 filterToolOptionsView.setRegion(region)
                 publishAutoHint()
             }
@@ -457,6 +463,10 @@ class FilterTool(
                 workspace.invalidate()
             }
         })
+    }
+
+    internal fun refreshMotifSettings() {
+        motif?.adjust(MotifSettings.current)
     }
 
     private fun clearMotif() {

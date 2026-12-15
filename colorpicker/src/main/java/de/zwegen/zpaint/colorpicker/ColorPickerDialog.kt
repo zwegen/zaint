@@ -7,7 +7,6 @@ import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Paint
-import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.text.InputType
@@ -120,6 +119,7 @@ class ColorPickerDialog : AppCompatDialogFragment() {
 
     private fun actionButton(label: String, background: Int, action: () -> Unit): AppCompatButton =
         AppCompatButton(requireContext()).apply {
+            typeface = actionButtonTypeface
             text = label
             setTextColor(Color.WHITE)
             setBackgroundResource(background)
@@ -159,7 +159,6 @@ private class PickerPanel(
     private val preview = EditText(context).apply {
         gravity = Gravity.CENTER
         textSize = 18f
-        typeface = Typeface.DEFAULT
         minWidth = 0
         minHeight = resources.getDimensionPixelSize(R.dimen.color_picker_preview_min_height)
         inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
@@ -351,7 +350,7 @@ private class PickerPanel(
         addView(SeekBar(context).apply {
             this.max = max
             progress = value
-            progressTintList = ColorStateList.valueOf(Color.rgb(32, 201, 151))
+            progressTintList = ColorStateList.valueOf(context.getColor(R.color.zpaint_ui_accent))
             progressBackgroundTintList = ColorStateList.valueOf(Color.rgb(130, 138, 145))
             thumbTintList = ColorStateList.valueOf(Color.rgb(52, 58, 64))
             setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {

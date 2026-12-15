@@ -23,6 +23,7 @@ import de.zwegen.zpaint.command.implementation.ZaintSelectionClear
 import de.zwegen.zpaint.command.implementation.ZaintSelectionShape
 import de.zwegen.zpaint.command.serialization.ZaintStrokePath
 import de.zwegen.zpaint.motif.MotifSelection
+import de.zwegen.zpaint.motif.MotifSettings
 import de.zwegen.zpaint.motif.MotifSelectionTarget
 import de.zwegen.zpaint.tools.ContextCallback
 import de.zwegen.zpaint.tools.Tool.StateChange
@@ -97,6 +98,14 @@ class ZaintSelectionTool(
         options.setMotifTarget(target)
         toolOptionsViewController.hideLayerPlus()
         options.setShapeChangedListener(::selectShape)
+        options.setMotifSettingsListener { panel ->
+            if (!confirmWhenReady && !commandManager.isBusy) {
+                panel.toggleShared { settings ->
+                    confirmWhenReady = false
+                    motif.adjust(settings)
+                }
+            }
+        }
     }
 
     override val toolType: ZaintToolKind
@@ -428,6 +437,10 @@ class ZaintSelectionTool(
                 submitCutout(command, source)
             }
         }
+    }
+
+    internal fun refreshMotifSettings() {
+        if (!confirmWhenReady) motif.adjust(MotifSettings.current)
     }
 
     private fun clearMotif() {

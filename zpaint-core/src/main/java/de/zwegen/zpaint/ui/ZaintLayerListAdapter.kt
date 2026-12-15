@@ -66,6 +66,10 @@ class ZaintLayerListAdapter(
         private val layerVisibilityCheckbox: CheckBox = itemView.findViewById(R.id.zpaint_checkbox_layer)
         private var isSelected = false
 
+        init {
+            layerBackground.expandLayerTouchTargets(dragHandle)
+        }
+
         override val bitmap: Bitmap?
             get() = currentBitmap
 
@@ -189,10 +193,11 @@ class ZaintLayerListAdapter(
 
     private fun getCenterBackground(isSelected: Boolean): Drawable = drawable(
         if (isSelected) R.drawable.layer_item_selected else R.drawable.layer_item_unselected
-    )
+    ).apply { cornerRadii = cornerRadii(mainActivity, BackgroundType.CENTER) }
 
+    // Isolate each row before changing radii on a drawable loaded from shared resources.
     private fun drawable(resourceId: Int): GradientDrawable = requireNotNull(
-        ContextCompat.getDrawable(mainActivity, resourceId) as? GradientDrawable
+        ContextCompat.getDrawable(mainActivity, resourceId)?.mutate() as? GradientDrawable
     ) { "ZaintLayer background is missing" }
 
     companion object {
@@ -220,7 +225,7 @@ class ZaintLayerListAdapter(
 
         private fun previewDrawable(resourceId: Int, type: BackgroundType): Drawable? {
             val context = backgroundContext ?: return null
-            return (ContextCompat.getDrawable(context, resourceId) as? GradientDrawable)?.apply {
+            return (ContextCompat.getDrawable(context, resourceId)?.mutate() as? GradientDrawable)?.apply {
                 cornerRadii = cornerRadii(context, type)
             }
         }

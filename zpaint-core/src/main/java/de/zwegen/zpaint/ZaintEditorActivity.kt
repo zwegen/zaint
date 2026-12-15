@@ -43,6 +43,7 @@ import kotlinx.coroutines.launch
 import de.zwegen.zpaint.colorpicker.ColorHistory
 import de.zwegen.zpaint.dialog.ZaintHelpDialog
 import de.zwegen.zpaint.dialog.ZaintMergeActiveLayersDialog
+import de.zwegen.zpaint.dialog.MagicTouchDialog
 import de.zwegen.zpaint.dialog.ZaintOptionsDialog
 import de.zwegen.zpaint.command.ZaintCommandFactoryApi
 import de.zwegen.zpaint.command.ZaintCommandTimeline
@@ -79,6 +80,8 @@ import de.zwegen.zpaint.tools.implementation.ZaintActiveToolReference
 import de.zwegen.zpaint.tools.implementation.ZaintDrawingPaint
 import de.zwegen.zpaint.tools.implementation.ZaintWorkspace
 import de.zwegen.zpaint.tools.implementation.FilterTool
+import de.zwegen.zpaint.tools.implementation.ZaintSelectionTool
+import de.zwegen.zpaint.ui.tools.MotifSettingsPanel
 import de.zwegen.zpaint.tools.implementation.ZaintLineTool
 import de.zwegen.zpaint.tools.implementation.ZaintFillTool
 import de.zwegen.zpaint.tools.implementation.PerspectiveTool
@@ -291,6 +294,13 @@ class ZaintEditorActivity : AppCompatActivity(), MainView, CommandListener, Colo
         onCreateLayerMenu()
         onCreateDrawingSurface()
         presenterMain.onCreateTool()
+        supportFragmentManager.setFragmentResultListener(MagicTouchDialog.TAG, this) { _, _ ->
+            findViewById<MotifSettingsPanel>(R.id.motif_controls)?.syncFromDialog()
+            when (val tool = toolReference.tool) {
+                is FilterTool -> tool.refreshMotifSettings()
+                is ZaintSelectionTool -> tool.refreshMotifSettings()
+            }
+        }
         val receivedIntent = intent
         isTemporaryFileSavingTest = intent.getBooleanExtra("isTemporaryFileSavingTest", false)
         when {
@@ -752,6 +762,10 @@ class ZaintEditorActivity : AppCompatActivity(), MainView, CommandListener, Colo
         content.findViewById<View>(R.id.zaint_more_menu_share).setOnClickListener {
             popup.dismiss()
             presenterMain.shareImageClicked()
+        }
+        content.findViewById<View>(R.id.zaint_more_menu_magic_touch).setOnClickListener {
+            popup.dismiss()
+            MagicTouchDialog().show(supportFragmentManager, MagicTouchDialog.TAG)
         }
         content.findViewById<View>(R.id.zaint_more_menu_options).setOnClickListener {
             popup.dismiss()

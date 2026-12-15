@@ -8,4 +8,12 @@
     <string name="selection_motif_failed">Το αντικείμενο δεν επιλέχθηκε. Πατήστε το ξανά.</string>
     <string name="selection_motif_cancel">Εκκαθάριση επιλογής</string>
     <string name="selection_cutout_done">Απομονώθηκε · Το πρωτότυπο αποκρύφτηκε</string>
+    <string name="motif_settings_title">Επιλογή θέματος</string>
+    <string name="motif_settings_sensitivity">Ευαισθησία</string>
+    <string name="motif_settings_hardness">Σκληρότητα άκρων</string>
+    <string name="motif_settings_border">Πλάτος περιγράμματος</string>
+    <string name="motif_settings_smoothing">Εξομάλυνση</string>
+    <string name="motif_settings_holes">Γέμισμα κενών</string>
+    <string name="motif_settings_reset">Επαναφορά</string>
+    <string name="magic_touch_hint">Μπορείτε επίσης να ανοίξετε αυτές τις ρυθμίσεις πατώντας παρατεταμένα το κουμπί αντικειμένου στην «Επιλογή» ή το κουμπί «Αυτόματο» στα φίλτρα.</string>
 </resources>

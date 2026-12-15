@@ -22,6 +22,8 @@ class MotifSelection(context: Context, private val onChanged: () -> Unit) {
     private var generation = 0L
     private var pending = 0
     private var objects = MotifObjects()
+    private var refreshQueued = false
+    private var adjustments = MotifSettings.current
     private var pixels: IntArray? = null
     private var width = 0
     private var height = 0
@@ -52,6 +54,23 @@ class MotifSelection(context: Context, private val onChanged: () -> Unit) {
         val normalizedX = x.toFloat() / (width - 1).coerceAtLeast(1)
         val normalizedY = y.toFloat() / (height - 1).coerceAtLeast(1)
         val point = MagicTouchInput.tapIndex(normalizedX, normalizedY)
+        enqueue { previous ->
+            previous.toggle(point) { SegmentEngine.infer(context, snapshot, point) }
+        }
+    }
+
+    @MainThread
+    internal fun adjust(value: MotifAdjustments) {
+        if (value == adjustments) return
+        adjustments = value
+        if (pixels == null || refreshQueued) return
+        refreshQueued = true
+        enqueue()
+    }
+
+    // Keep every tap in order, but coalesce slider events into at most one waiting refresh.
+    // Always start from the original predictions, never from an already adjusted mask.
+    private fun enqueue(toggle: ((MotifObjects) -> MotifObjects)? = null) {
         val current = generation
         val outputWidth = width
         val outputHeight = height
@@ -60,11 +79,15 @@ class MotifSelection(context: Context, private val onChanged: () -> Unit) {
         scope.launch {
             try {
                 queue.withLock {
+                    if (toggle == null) refreshQueued = false
                     val previous = objects
+                    val settings = adjustments
                     val (next, combined) = withContext(Dispatchers.Default) {
-                        val next = previous.toggle(point) { SegmentEngine.infer(context, snapshot, point) }
+                        val next = toggle?.invoke(previous) ?: previous
                         ensureActive()
-                        next to next.union()?.let { SegmentEngine.expand(it, outputWidth, outputHeight) }
+                        val adjusted = next.union()?.let { settings.applyTo(it) }
+                        ensureActive()
+                        next to adjusted?.let { SegmentEngine.expand(it, outputWidth, outputHeight) }
                     }
                     objects = next
                     mask = combined
@@ -80,6 +103,7 @@ class MotifSelection(context: Context, private val onChanged: () -> Unit) {
                 if (current == generation) failed = true
             } finally {
                 if (current == generation) {
+                    if (failed && toggle == null) mask = null
                     pending--
                     onChanged()
                 }
@@ -97,6 +121,7 @@ class MotifSelection(context: Context, private val onChanged: () -> Unit) {
         pixels = null
         mask = null
         pending = 0
+        refreshQueued = false
         failed = false
         if (changed) onChanged()
     }

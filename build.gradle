@@ -26,8 +26,8 @@ ext {
 
     androidSupportLibraryVersion = '28.0.0'
 
-    androidVersionCode = 1278
-    androidVersionName = '1.278'
+    androidVersionCode = 1318
+    androidVersionName = '1.318'
 }
 
 if(project.hasProperty("snapshot")) {

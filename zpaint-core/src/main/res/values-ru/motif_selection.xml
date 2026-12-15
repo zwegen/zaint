@@ -8,4 +8,12 @@
     <string name="selection_motif_failed">Объект не выбран. Коснитесь его ещё раз.</string>
     <string name="selection_motif_cancel">Снять выделение объектов</string>
     <string name="selection_cutout_done">Объект выделен · Оригинал скрыт</string>
+    <string name="motif_settings_title">Выделение объекта</string>
+    <string name="motif_settings_sensitivity">Чувствительность</string>
+    <string name="motif_settings_hardness">Жёсткость края</string>
+    <string name="motif_settings_border">Ширина границы</string>
+    <string name="motif_settings_smoothing">Сглаживание</string>
+    <string name="motif_settings_holes">Заполнение пробелов</string>
+    <string name="motif_settings_reset">Сбросить</string>
+    <string name="magic_touch_hint">Эти настройки также можно открыть, удерживая кнопку выбора объекта в инструменте «Выделение» или кнопку «Авто» в фильтрах.</string>
 </resources>

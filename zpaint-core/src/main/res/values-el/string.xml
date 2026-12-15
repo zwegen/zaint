@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="button_brush">Πινέλο</string>
-    <string name="button_pipette">Σταγονόμετρο</string>
+    <string name="button_pipette">Πιπέτα</string>
     <string name="button_undo">Αναίρεση</string>
     <string name="button_redo">Επανάληψη</string>
     <string name="button_info">Πληροφορίες</string>
@@ -12,7 +12,7 @@
     <string name="button_fill">Γέμισμα</string>
     <string name="button_line">Γραμμή</string>
     <string name="button_text">Κείμενο</string>
-    <string name="button_shape">Αυτοκόλλητα</string>
+    <string name="button_shape">Στίκερ</string>
     <string name="button_hand">Μετακίνηση</string>
     <string name="button_smudge">Μουτζούρωμα</string>
     <string name="button_checkmark">Επιβεβαίωση</string>
@@ -107,7 +107,7 @@
     <string name="photo_resized_notice">Η φωτογραφία σμικρύνθηκε σε %1$d × %2$d px</string>
     <string name="dialog_scale_title">Η εικόνα είναι πολύ μεγάλη για φόρτωση</string>
     <string name="dialog_scale_message">Η εικόνα είναι πολύ μεγάλη για φόρτωση. Πάτησε OK για να μειωθεί αυτόματα το μέγεθός της.</string>
-    <string name="button_pixel">Πιξελοποίηση</string>
+    <string name="button_pixel">Πίξελ</string>
     <string name="button_retouch">Ρετούς</string>
     <string name="button_perspective">Προοπτική</string>
     <string name="button_filter_invert">Αντιστροφή</string>
@@ -117,7 +117,7 @@
     <string name="button_filter_blur">Θόλωση</string>
     <string name="button_filter_vibrance">Ζωντάνια</string>
     <string name="button_filter_saturation">Χρώματα</string>
-    <string name="button_filter_temperature">Θερμοκρασία</string>
+    <string name="button_filter_temperature">Ζεστασιά</string>
     <string name="button_filter_highlights">Φωτεινά</string>
     <string name="button_filter_shadows">Σκιές</string>
     <string name="button_filter_sepia">Σέπια</string>
@@ -130,10 +130,6 @@
     <string name="perspective_invalid_selection">Μετακίνησε τις γωνίες ώστε να σχηματίζουν έγκυρη περιοχή.</string>
     <string name="text_tool_dialog_outline">Περίγραμμα</string>
     <string name="text_tool_dialog_shadow">Σκιά</string>
-    <string name="text_tool_dialog_font_inter">Χωρίς πατούρες</string>
-    <string name="text_tool_dialog_font_source_serif">Με πατούρες</string>
-    <string name="text_tool_dialog_font_caveat">Χειρόγραφη</string>
-    <string name="text_tool_dialog_font_bangers" translatable="false">Anton</string>
     <string name="brush_preset_pencil">Μολύβι</string>
     <string name="brush_preset_brush">Πινέλο</string>
     <string name="brush_preset_marker">Μαρκαδόρος</string>
@@ -225,7 +221,7 @@
     <string name="button_shadow">Σκιά</string>
     <string name="zaint_shadow_unavailable_title">Δεν είναι δυνατή η σκιά</string>
     <string name="zaint_shadow_unavailable_message">Το επίπεδο δεν περιέχει αντικείμενο ή δεν έχει διαφάνεια.</string>
-    <string name="button_warp">Παραμόρφωση</string>
+    <string name="button_warp">Στρέβλωση</string>
     <string name="button_filter_bloom">Λάμψη</string>
     <string name="button_filter_median">Διάμεσος</string>
     <string name="button_filter_bilateral">Αμφίπλευρο</string>

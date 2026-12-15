@@ -2,9 +2,10 @@ package de.zwegen.zpaint.ui.tools
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.content.res.ColorStateList
+import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
+import android.graphics.Rect
 import android.graphics.Typeface
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.GradientDrawable
@@ -19,7 +20,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
-import android.widget.Button
 import android.widget.Checkable
 import android.widget.EditText
 import android.widget.LinearLayout
@@ -35,6 +35,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.button.MaterialButtonToggleGroup
 import de.zwegen.zpaint.R
+import de.zwegen.zpaint.colorpicker.actionButtonTypeface
 import de.zwegen.zpaint.tools.ZaintFontFamily
 import de.zwegen.zpaint.tools.GoogleFontRepository
 import de.zwegen.zpaint.tools.TextFont
@@ -93,6 +94,8 @@ class ZaintTextOptionsPanel(rootView: ViewGroup) : ZaintTextOptions {
         shadowEffectButton.icon = ZaintSoftShadowEffectIcon()
         backgroundEffectButton.icon = ZaintBackgroundEffectIcon()
         lineSpacingSeekBar = textToolView.findViewById(R.id.zpaint_text_tool_line_spacing_seekbar)
+        // Letter spacing and line spacing both display -40..+40 around the default.
+        (lineSpacingSeekBar.parent as TopSliderRow).setTrackRange(LETTER_SPACING_MIN_PERCENT, LETTER_SPACING_MAX_PERCENT)
         lineSpacingLabel = textToolView.findViewById(R.id.zpaint_text_tool_line_spacing_label)
         fontTypes = loadFontTypes()
         initializeListeners()
@@ -281,6 +284,7 @@ class ZaintTextOptionsPanel(rootView: ViewGroup) : ZaintTextOptions {
         }
         val initialInputText = if (clearInitialText) "" else currentText
         val input = ZaintJustifiedEditText(context).apply {
+            typeface = Typeface.DEFAULT
             setText(initialInputText)
             hint = context.getString(R.string.text_tool_dialog_input_hint)
             setTextColor(Color.BLACK)
@@ -420,9 +424,10 @@ class ZaintTextOptionsPanel(rootView: ViewGroup) : ZaintTextOptions {
         ZaintTopNumberSlider(
             input = lineWrapValue,
             seekBar = lineWrapSeekBar,
-            onValueChanged = { lineCount, _ -> applyLineWrap(lineCount) }
+            onValueChanged = { lineCount -> applyLineWrap(lineCount) }
         ).setRange(LINE_WRAP_DEFAULT, LINE_WRAP_MAX, LINE_WRAP_DEFAULT)
         val cancelButton = AppCompatButton(context).apply {
+            typeface = actionButtonTypeface
             text = context.getString(android.R.string.cancel)
             setTextColor(Color.WHITE)
             setBackgroundResource(de.zwegen.zpaint.colorpicker.R.drawable.color_picker_cancel_button_bg)
@@ -432,6 +437,7 @@ class ZaintTextOptionsPanel(rootView: ViewGroup) : ZaintTextOptions {
             setPadding(dp(16), 0, dp(16), 0)
         }
         val okButton = AppCompatButton(context).apply {
+            typeface = actionButtonTypeface
             text = context.getString(android.R.string.ok)
             setTextColor(Color.WHITE)
             setBackgroundResource(de.zwegen.zpaint.colorpicker.R.drawable.color_picker_confirm_button_bg)
@@ -714,68 +720,29 @@ class ZaintTextOptionsPanel(rootView: ViewGroup) : ZaintTextOptions {
         (fontList.adapter as? ZaintFontPickerAdapter)?.replaceFonts(fontTypes, selectedFont)
     }
 
-    private fun showDeleteCustomFontDialog(font: TextFont) {
-        if (!font.isCustom) {
-            return
-        }
-        val buttonBackground = ColorStateList.valueOf(Color.rgb(52, 58, 64))
-        val container = LinearLayout(context).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(16), dp(16), dp(12))
+    private fun inflateFontDialog(layout: Int): View =
+        LayoutInflater.from(context).inflate(layout, null).apply {
             background = GradientDrawable().apply {
                 setColor(Color.WHITE)
                 cornerRadius = dp(8).toFloat()
             }
         }
-        val title = TextView(context).apply {
-            text = context.getString(R.string.text_tool_dialog_font_delete_title)
-            textSize = 18f
-            typeface = Typeface.DEFAULT_BOLD
-            setTextColor(Color.BLACK)
+
+    private fun showDeleteCustomFontDialog(font: TextFont) {
+        if (!font.isCustom) {
+            return
         }
-        val message = TextView(context).apply {
-            text = context.getString(R.string.text_tool_dialog_font_delete_message, font.displayName.orEmpty())
-            textSize = 15f
-            setTextColor(Color.BLACK)
-            setPadding(0, dp(10), 0, dp(10))
-        }
-        val cancelButton = Button(context).apply {
-            text = context.getString(android.R.string.cancel)
-            setTextColor(Color.WHITE)
-            backgroundTintList = buttonBackground
-            minHeight = dp(44)
-        }
-        val deleteButton = Button(context).apply {
-            text = context.getString(R.string.text_tool_dialog_font_delete_confirm)
-            setTextColor(Color.WHITE)
-            backgroundTintList = buttonBackground
-            minHeight = dp(44)
-        }
-        val buttonRow = LinearLayout(context).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = android.view.Gravity.END
-            addView(cancelButton, LinearLayout.LayoutParams(
-                0,
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                1f
-            ).apply {
-                marginEnd = dp(8)
-            })
-            addView(deleteButton, LinearLayout.LayoutParams(
-                0,
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                1f
-            ))
-        }
-        container.addView(title)
-        container.addView(message)
-        container.addView(buttonRow)
+        val container = inflateFontDialog(R.layout.dialog_zaint_font_delete)
+        container.findViewById<TextView>(R.id.zaint_font_delete_message).text =
+            context.getString(R.string.text_tool_dialog_font_delete_message, font.displayName.orEmpty())
+        val closeButton = container.findViewById<AppCompatButton>(R.id.zaint_font_close)
+        val deleteButton = container.findViewById<AppCompatButton>(R.id.zaint_font_delete)
 
         val dialog = AlertDialog.Builder(context, R.style.ZPaintAlertDialog)
             .setView(container)
             .create()
 
-        cancelButton.setOnClickListener { dialog.dismiss() }
+        closeButton.setOnClickListener { dialog.dismiss() }
         deleteButton.setOnClickListener {
                 val deleted = GoogleFontRepository.deleteFont(context, font)
                 if (deleted) {
@@ -801,75 +768,16 @@ class ZaintTextOptionsPanel(rootView: ViewGroup) : ZaintTextOptions {
     }
 
     private fun showFontSearchDialog() {
-        val container = LinearLayout(context).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(16), dp(16), dp(16), dp(12))
-            background = GradientDrawable().apply {
-                setColor(Color.WHITE)
-                cornerRadius = dp(8).toFloat()
+        val container = inflateFontDialog(R.layout.dialog_zaint_font_search)
+        val searchInput = container.findViewById<EditText>(R.id.zaint_font_search)
+        val progressBar = container.findViewById<ProgressBar>(R.id.zaint_font_progress)
+        val resultsList = container.findViewById<RecyclerView>(R.id.zaint_font_results).apply {
+            layoutManager = LinearLayoutManager(context).apply {
+                // A narrower first dialog pass must not fix the row widths after filtering.
+                isMeasurementCacheEnabled = false
             }
         }
-        val searchInput = EditText(context).apply {
-            hint = context.getString(R.string.text_tool_dialog_font_search_hint)
-            setSingleLine(true)
-            setTextColor(Color.BLACK)
-            setHintTextColor(Color.DKGRAY)
-            textSize = 16f
-            setPadding(dp(14), 0, dp(14), 0)
-            minHeight = dp(48)
-            background = GradientDrawable().apply {
-                setColor(Color.WHITE)
-                setStroke(dp(1), Color.rgb(52, 58, 64))
-                cornerRadius = dp(6).toFloat()
-            }
-            setCompoundDrawablesWithIntrinsicBounds(R.drawable.ic_zpaint_search, 0, 0, 0)
-            compoundDrawablePadding = dp(8)
-        }
-        val progressBar = ProgressBar(context).apply {
-            visibility = View.GONE
-        }
-        val resultsList = RecyclerView(context).apply {
-            layoutManager = LinearLayoutManager(context)
-            layoutParams = LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
-                dp(360)
-            )
-        }
-        val buttonBackground = ColorStateList.valueOf(Color.rgb(52, 58, 64))
-        val cancelButton = Button(context).apply {
-            text = context.getString(android.R.string.cancel)
-            setTextColor(Color.WHITE)
-            backgroundTintList = buttonBackground
-            minHeight = dp(44)
-        }
-        val loadMoreButton = Button(context).apply {
-            text = context.getString(R.string.text_tool_dialog_font_load_more)
-            setTextColor(Color.WHITE)
-            backgroundTintList = buttonBackground
-            minHeight = dp(44)
-        }
-        val buttonRow = LinearLayout(context).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = android.view.Gravity.END
-            setPadding(0, dp(10), 0, 0)
-            addView(cancelButton, LinearLayout.LayoutParams(
-                0,
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                1f
-            ).apply {
-                marginEnd = dp(8)
-            })
-            addView(loadMoreButton, LinearLayout.LayoutParams(
-                0,
-                ViewGroup.LayoutParams.WRAP_CONTENT,
-                1f
-            ))
-        }
-
-        container.addView(searchInput)
-        container.addView(progressBar)
-        container.addView(resultsList)
-        container.addView(buttonRow)
+        val loadMoreButton = container.findViewById<AppCompatButton>(R.id.zaint_font_load_more)
 
         val dialog = AlertDialog.Builder(context, R.style.ZPaintAlertDialog)
             .setView(container)
@@ -931,8 +839,8 @@ class ZaintTextOptionsPanel(rootView: ViewGroup) : ZaintTextOptions {
                 loadResults(reset = true)
             }
         })
+        container.findViewById<AppCompatButton>(R.id.zaint_font_cancel).setOnClickListener { dialog.dismiss() }
         loadMoreButton.setOnClickListener { loadResults(reset = false) }
-        cancelButton.setOnClickListener { dialog.dismiss() }
         dialog.setOnShowListener {
             dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
             loadResults(reset = true)
@@ -950,7 +858,17 @@ class ZaintTextOptionsPanel(rootView: ViewGroup) : ZaintTextOptions {
         @Volatile private var disposed = false
 
         override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-            val row = LinearLayout(context).apply {
+            val row = object : LinearLayout(context) {
+                override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+                    // RecyclerView can reuse the dialog's first, width-limited measurement after a search.
+                    val rowWidthSpec = if (MeasureSpec.getMode(widthMeasureSpec) == MeasureSpec.AT_MOST) {
+                        MeasureSpec.makeMeasureSpec(MeasureSpec.getSize(widthMeasureSpec), MeasureSpec.EXACTLY)
+                    } else {
+                        widthMeasureSpec
+                    }
+                    super.onMeasure(rowWidthSpec, heightMeasureSpec)
+                }
+            }.apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = android.view.Gravity.CENTER_VERTICAL
                 setPadding(0, dp(8), 0, dp(8))
@@ -962,7 +880,7 @@ class ZaintTextOptionsPanel(rootView: ViewGroup) : ZaintTextOptions {
             }
             val title = TextView(context).apply {
                 textSize = 15f
-                typeface = Typeface.DEFAULT_BOLD
+                setTypeface(typeface, Typeface.BOLD)
                 setTextColor(Color.BLACK)
                 maxLines = 1
                 ellipsize = android.text.TextUtils.TruncateAt.END
@@ -970,7 +888,27 @@ class ZaintTextOptionsPanel(rootView: ViewGroup) : ZaintTextOptions {
                     marginEnd = dp(12)
                 }
             }
-            val preview = TextView(context).apply {
+            val preview = object : androidx.appcompat.widget.AppCompatTextView(context) {
+                private val ink = Rect()
+
+                override fun onDraw(canvas: Canvas) {
+                    val line = layout
+                    if (line == null || line.lineCount != 1 || layoutDirection != LAYOUT_DIRECTION_LTR ||
+                        line.getLineEnd(0) != text.length || line.getLineWidth(0) > width
+                    ) {
+                        super.onDraw(canvas)
+                        return
+                    }
+                    // Align the visible last digit, not the font's trailing whitespace.
+                    val label = text.toString()
+                    paint.getTextBounds(label, 0, label.length, ink)
+                    val right = totalPaddingLeft + line.getLineLeft(0) + ink.right - scrollX
+                    val save = canvas.save()
+                    canvas.translate(width - right, 0f)
+                    super.onDraw(canvas)
+                    canvas.restoreToCount(save)
+                }
+            }.apply {
                 text = context.getString(R.string.text_tool_dialog_font_preview)
                 textSize = 24f
                 setTextColor(Color.BLACK)

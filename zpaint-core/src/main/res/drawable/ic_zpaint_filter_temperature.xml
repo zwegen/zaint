@@ -1,17 +1,30 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="24dp"
     android:height="24dp"
-    android:viewportWidth="24"
-    android:viewportHeight="24">
-    <group
-        android:pivotX="12"
-        android:pivotY="12"
-        android:scaleX="1.05508"
-        android:scaleY="1.05508">
-    <group android:pivotX="12" android:pivotY="12" android:scaleX="0.86" android:scaleY="0.86">
+    android:viewportWidth="72"
+    android:viewportHeight="72">
     <path
         android:fillColor="#FF000000"
-        android:pathData="M14,14.8V5a4,4 0,0 0,-8 0v9.8a6,6 0,1 0,8 0zM10,3a2,2 0,0 1,2 2v10.8l0.5,0.3A4,4 0,1 1,7.5 16.1l0.5,-0.3V5a2,2 0,0 1,2 -2zM9,7h2v8.4a2.5,2.5 0,1 1,-2 0V7zM17.5,5.5a2,2 0,1 0,0.1 0M17.5,7a0.5,0.5 0,1 1,0 -1a0.5,0.5 0,0 1,0 1z" />
-    </group>
-    </group>
+        android:pathData="M18,15a12,12 0,0 1,24,0V37.584a18,18 0,1 1,-24,0Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M22.2,15a7.8,7.8 0,0 1,15.6,0V39.616a13.8,13.8 0,1 1,-15.6,0Z" />
+    <path
+        android:pathData="M25.9,14.6a4.1,4.1 0,0 1,8.2,0V42.319a9.6,9.6 0,1 1,-8.2,0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="30" android:startY="20"
+                android:endX="30" android:endY="49"
+                android:type="linear">
+                <item android:offset="0" android:color="#FFF0742B" />
+                <item android:offset="0.310345" android:color="#FFF4AB59" />
+                <item android:offset="0.62069" android:color="#FF6BA9D6" />
+                <item android:offset="1" android:color="#FF2A7ACB" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M48.25,10H58.75Q60,10 60,11.25V12.75Q60,14 58.75,14H48.25Q47,14 47,12.75V11.25Q47,10 48.25,10ZM48.25,21H54.75Q56,21 56,22.25V23.75Q56,25 54.75,25H48.25Q47,25 47,23.75V22.25Q47,21 48.25,21ZM48.25,32H58.75Q60,32 60,33.25V34.75Q60,36 58.75,36H48.25Q47,36 47,34.75V33.25Q47,32 48.25,32Z" />
 </vector>

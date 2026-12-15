@@ -68,6 +68,13 @@
                 app:iconPadding="0dp" />
         </com.google.android.material.button.MaterialButtonToggleGroup>
 
+        <include
+            layout="@layout/motif_settings_panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_above="@id/selection_shape_group"
+            android:layout_marginBottom="4dp" />
+
         <com.google.android.material.button.MaterialButtonToggleGroup
             android:id="@+id/selection_action_group"
             android:layout_width="wrap_content"

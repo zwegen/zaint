@@ -13,4 +13,5 @@
     <dimen name="zaint_dialog_surface_padding">20dp</dimen>
     <dimen name="zaint_grouped_swatch_stroke">1dp</dimen>
     <dimen name="zaint_grouped_swatch_radius">4dp</dimen>
+    <dimen name="motif_tick_height">12dp</dimen>
 </resources>

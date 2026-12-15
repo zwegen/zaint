@@ -130,10 +130,6 @@
     <string name="perspective_invalid_selection">Köşeleri geçerli bir alan oluşturacak şekilde taşı.</string>
     <string name="text_tool_dialog_outline">Ana hat</string>
     <string name="text_tool_dialog_shadow">Gölge</string>
-    <string name="text_tool_dialog_font_inter">Serifsiz</string>
-    <string name="text_tool_dialog_font_source_serif">Serifli</string>
-    <string name="text_tool_dialog_font_caveat">El yazısı</string>
-    <string name="text_tool_dialog_font_bangers" translatable="false">Anton</string>
     <string name="brush_preset_pencil">Kalem</string>
     <string name="brush_preset_brush">Firca</string>
     <string name="brush_preset_marker">Marker</string>

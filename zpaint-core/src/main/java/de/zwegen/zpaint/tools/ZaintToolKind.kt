@@ -25,7 +25,7 @@ enum class ZaintToolKind(
     PIPETTE(
         R.string.button_pipette,
         R.string.help_content_eyedropper,
-        R.drawable.ic_zpaint_tool_pipette,
+        R.drawable.ic_zpaint_tool_pipette_menu,
         EnumSet.of(StateChange.ALL),
         R.id.zpaint_tools_pipette,
         INVALID_RESOURCE_ID,

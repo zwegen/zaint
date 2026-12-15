@@ -46,9 +46,6 @@ class ZaintEraserTool(
     override val toolType: ZaintToolKind
         get() = ZaintToolKind.ERASER
 
-    override val previewPaint: Paint
-        get() = Paint(super.previewPaint).asVisibleEraserPreview()
-
     override val bitmapPaint: Paint
         get() = Paint(super.bitmapPaint).asLayerClearingStroke(toolPaint.eraseXfermode)
 
@@ -59,16 +56,6 @@ class ZaintEraserTool(
             shader = null
             xfermode = null
         }
-
-    private fun Paint.asVisibleEraserPreview() = apply {
-        color = PREVIEW_COLOR
-        alpha = Color.alpha(PREVIEW_COLOR)
-        shader = null
-        xfermode = null
-        pathEffect = null
-        maskFilter = null
-        isAntiAlias = false
-    }
 
     private fun Paint.asLayerClearingStroke(eraseXfermode: android.graphics.Xfermode) = apply {
         color = Color.TRANSPARENT
@@ -82,7 +69,6 @@ class ZaintEraserTool(
 
     private companion object {
         const val DEFAULT_WIDTH = 20f
-        const val PREVIEW_COLOR = 0xB4505050.toInt()
 
         fun eraserStrokeWidths(): Map<BrushPreset, Float> =
             ZaintBrushTool.defaultBrushStrokeWidths() + (BrushPreset.PENCIL to DEFAULT_WIDTH)

@@ -8,4 +8,12 @@
     <string name="selection_motif_failed">Nesne seçilmedi. Tekrar dokunun.</string>
     <string name="selection_motif_cancel">Nesne seçimini temizle</string>
     <string name="selection_cutout_done">Seçim ayrıldı · Orijinal gizlendi</string>
+    <string name="motif_settings_title">Nesne seçimi</string>
+    <string name="motif_settings_sensitivity">Hassasiyet</string>
+    <string name="motif_settings_hardness">Kenar sertliği</string>
+    <string name="motif_settings_border">Kenar genişliği</string>
+    <string name="motif_settings_smoothing">Yumuşatma</string>
+    <string name="motif_settings_holes">Boşlukları doldur</string>
+    <string name="motif_settings_reset">Sıfırla</string>
+    <string name="magic_touch_hint">Bu ayarları “Seçim” aracındaki nesne düğmesine veya filtrelerdeki “Otomatik” düğmesine uzun basarak da açabilirsiniz.</string>
 </resources>

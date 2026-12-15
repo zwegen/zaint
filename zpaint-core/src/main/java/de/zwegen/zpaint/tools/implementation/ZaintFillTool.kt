@@ -78,7 +78,7 @@ class ZaintFillTool(
     private val tapAreaHintPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.WHITE
         textAlign = Paint.Align.CENTER
-        typeface = Typeface.DEFAULT_BOLD
+        typeface = Typeface.create("sans-serif-condensed", Typeface.BOLD)
     }
     private val tapAreaHintOutlinePaint = Paint(tapAreaHintPaint).apply {
         color = Color.BLACK

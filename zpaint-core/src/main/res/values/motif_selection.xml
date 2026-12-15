@@ -8,4 +8,13 @@
     <string name="selection_motif_failed">Object not selected. Tap it again.</string>
     <string name="selection_motif_cancel">Clear motif selection</string>
     <string name="selection_cutout_done">Cut out · Original hidden</string>
+    <string name="motif_settings_title">Subject selection</string>
+    <string name="motif_settings_sensitivity">Sensitivity</string>
+    <string name="motif_settings_hardness">Edge hardness</string>
+    <string name="motif_settings_border">Border width</string>
+    <string name="motif_settings_smoothing">Smoothing</string>
+    <string name="motif_settings_holes">Fill holes</string>
+    <string name="motif_settings_reset">Reset</string>
+    <string name="menu_magic_touch" translatable="false">MagicTouch</string>
+    <string name="magic_touch_hint">You can also open these settings by pressing and holding the subject button in “Selection” or the “Auto” button in filters.</string>
 </resources>

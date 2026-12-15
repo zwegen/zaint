@@ -1,4 +1,5 @@
 <resources>
+    <color name="zpaint_ui_accent">#FF1BAB80</color>
     <color name="zpaint_color_picker_white">#FFFFFFFF</color>
     <color name="zpaint_color_picker_gray">#FF9E9E9E</color>
     <string name="color_picker_title">Color</string>

@@ -9,73 +9,32 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/zpaint_filter_value_input_layout"
-            style="@style/TextFieldTheme"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentStart="true"
-            android:layout_alignParentTop="true"
-            android:layout_margin="10dp">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/zpaint_filter_value_input"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/zpaint_round_rect_shape"
-                android:gravity="center"
-                android:imeOptions="actionDone"
-                android:importantForAutofill="no"
-                android:inputType="numberSigned"
-                android:layoutDirection="ltr"
-                android:minEms="3"
-                android:padding="4dp"
-                android:saveEnabled="false"
-                android:textColor="?attr/colorAccent"
-                android:textStyle="bold" />
-        </com.google.android.material.textfield.TextInputLayout>
-
-        <LinearLayout
+        <de.zwegen.zpaint.ui.tools.TopSliderRow
             android:id="@+id/zpaint_filter_seek_bar_layout"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignTop="@id/zpaint_filter_value_input_layout"
-            android:layout_alignParentEnd="true"
-            android:layout_marginEnd="10dp"
-            android:layout_toEndOf="@+id/zpaint_filter_value_input_layout"
-            android:orientation="vertical">
+            style="@style/TopSliderRow">
 
-            <FrameLayout
+            <TextView
+                android:id="@+id/zpaint_filter_value_input"
+                style="@style/TopSliderValue" />
+
+            <View
+                android:id="@+id/zpaint_filter_neutral_tick"
+                android:layout_width="1dp"
+                android:layout_height="16dp"
+                android:layout_gravity="center"
+                android:background="@color/zpaint_colorTopSliderAccent"
+                android:importantForAccessibility="no"
+                android:visibility="gone" />
+
+            <SeekBar
+                android:id="@+id/zpaint_filter_seek_bar"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <View
-                    android:id="@+id/zpaint_filter_neutral_tick"
-                    android:layout_width="1dp"
-                    android:layout_height="16dp"
-                    android:layout_gravity="center"
-                    android:background="#CCCCCC"
-                    android:importantForAccessibility="no"
-                    android:translationY="4dp"
-                    android:visibility="gone" />
-
-                <SeekBar
-                    android:id="@+id/zpaint_filter_seek_bar"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="30dip" />
-            </FrameLayout>
+                android:layout_height="42dp" />
 
             <TextView
                 android:id="@+id/zpaint_filter_title"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="end"
-                android:layout_marginEnd="4dp"
-                android:translationY="-8dp"
-                android:textColor="@color/zpaint_save_cancel_button"
-                android:textSize="12sp" />
-        </LinearLayout>
+                style="@style/TopSliderCaption" />
+        </de.zwegen.zpaint.ui.tools.TopSliderRow>
     </RelativeLayout>
 
     <LinearLayout
@@ -143,6 +102,12 @@
                 android:layout_weight="1" />
         </LinearLayout>
 
+        <include
+            layout="@layout/motif_settings_panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp" />
+
         <TextView
             android:id="@+id/zpaint_filter_auto_hint"
             android:layout_width="wrap_content"
@@ -169,7 +134,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/zpaint_filter_mode_auto"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                style="@style/ZaintOutlinedTextButton"
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_weight="1"
@@ -179,6 +144,11 @@
                 android:insetBottom="0dp"
                 android:backgroundTint="@color/transform_scope_background_color"
                 android:text="@string/filter_mode_auto"
+                app:icon="@drawable/ic_zpaint_filter_auto_star"
+                app:iconGravity="textEnd"
+                app:iconPadding="3dp"
+                app:iconSize="10dp"
+                app:iconTint="@color/transform_scope_text_color"
                 android:textAllCaps="false"
                 android:textColor="@color/transform_scope_text_color"
                 android:textSize="12sp"
@@ -187,7 +157,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/zpaint_filter_mode_area"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                style="@style/ZaintOutlinedTextButton"
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_weight="1"
@@ -205,7 +175,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/zpaint_filter_mode_whole_image"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                style="@style/ZaintOutlinedTextButton"
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_weight="1"

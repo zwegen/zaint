@@ -8,4 +8,12 @@
     <string name="selection_motif_failed">Objekt nicht ausgewählt. Erneut antippen.</string>
     <string name="selection_motif_cancel">Motivauswahl verwerfen</string>
     <string name="selection_cutout_done">Freigestellt · Original ausgeblendet</string>
+    <string name="motif_settings_title">Motivauswahl</string>
+    <string name="motif_settings_sensitivity">Empfindlichkeit</string>
+    <string name="motif_settings_hardness">Kantenhärte</string>
+    <string name="motif_settings_border">Randbreite</string>
+    <string name="motif_settings_smoothing">Glättung</string>
+    <string name="motif_settings_holes">Lochfüllung</string>
+    <string name="motif_settings_reset">Zurücksetzen</string>
+    <string name="magic_touch_hint">Diese Einstellungen erreichst du auch durch langes Drücken der Motivtaste bei „Auswahl“ oder der „Auto“-Taste bei den Filtern.</string>
 </resources>

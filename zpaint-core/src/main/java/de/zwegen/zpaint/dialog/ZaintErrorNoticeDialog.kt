@@ -3,7 +3,6 @@ package de.zwegen.zpaint.dialog
 import android.app.Dialog
 import android.os.Bundle
 import androidx.annotation.StringRes
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatDialogFragment
 import androidx.core.os.bundleOf
 import de.zwegen.zpaint.R
@@ -16,12 +15,7 @@ class ZaintErrorNoticeDialog : AppCompatDialogFragment() {
             ?.let(EditorError::valueOf)
             ?: error("Missing editor error")
 
-        return AlertDialog.Builder(requireContext(), R.style.ZPaintAlertDialog)
-            .setIcon(R.drawable.ic_zpaint_dialog_warning)
-            .setTitle(error.titleResource)
-            .setMessage(error.messageResource)
-            .setPositiveButton(android.R.string.ok, null)
-            .create()
+        return createNoticeDialog(error.titleResource, error.messageResource, warning = true)
     }
 
     enum class EditorError(
